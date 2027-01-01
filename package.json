@@ -12,6 +12,9 @@
     "test:engine": "node tools/selftest-gpu.mjs",
     "test:smoke": "node tools/smoke.mjs",
     "bench": "node tools/bench.mjs",
-    "map": "node tools/planmap.mjs"
+    "map": "node tools/planmap.mjs",
+    "web:build": "node web/build.mjs",
+    "web:start": "node web/server.mjs",
+    "web:test": "node web/build.mjs && node web/test.mjs"
   }
 }
