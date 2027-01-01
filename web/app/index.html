@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROJECT HOGWARTS</title>
+<meta name="description" content="A real-time, explorable Hogwarts running in your browser. Walk the castle, fly a broom and cast spells.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PROJECT HOGWARTS">
+<meta property="og:description" content="Your letter is a few years late. Step inside a living Hogwarts, running in your browser.">
+<meta property="og:image" content="/media/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="676">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/media/og.jpg">
+<link rel="preload" as="image" href="/media/poster.jpg">
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <button id="lang" class="link"></button>
+</header>
+<main>
+  <div class="eyebrow">PROJECT</div>
+  <h1>HOGWARTS</h1>
+  <p class="lede" data-t="lede"></p>
+
+  <section id="choose">
+    <p id="device" class="fine"></p>
+    <div class="cards">
+      <a class="card" id="full" href="/play.html"><em data-t="rec"></em><b data-t="full"></b><span data-t="fullD"></span></a>
+      <a class="card" id="lite" href="/lite.html"><em data-t="rec"></em><b data-t="lite"></b><span data-t="liteD"></span></a>
+    </div>
+  </section>
+
+  <button id="watch" class="btn">▶ <span data-t="watch"></span></button>
+</main>
+<footer>
+  <span data-t="credit"></span>
+  <a href="https://x.com/intent/follow?screen_name=CuiMao" target="_blank" rel="noopener" data-t="follow"></a>
+  <a href="https://github.com/Cuimao777/project-hogwarts" target="_blank" rel="noopener">GitHub</a>
+</footer>
+<dialog id="player"><video controls playsinline preload="none"></video><button id="close" aria-label="Close">×</button></dialog>
+</body>
+</html>

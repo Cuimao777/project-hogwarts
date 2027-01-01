@@ -74,7 +74,8 @@ export function createSite({ root = path.join(HERE, 'out') } = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { server } = createSite();
+  const i = process.argv.indexOf('--root');
+  const { server } = createSite(i > 0 ? { root: path.resolve(process.argv[i + 1]) } : {});
   const port = +process.env.PORT || 8080;
   server.listen(port, process.env.HOST || '0.0.0.0', () => {
     console.log(`PROJECT HOGWARTS on port ${port}`);

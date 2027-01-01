@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="./src/hosted.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hogwarts</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07080b; color: #d8ccb0; font-family: Georgia, 'Times New Roman', serif; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #ui { position: fixed; inset: 0; pointer-events: none; }
+  #ui > * { pointer-events: auto; }
+  #ui > .passthrough { pointer-events: none; }
+  #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+          background: radial-gradient(ellipse at center, #15120d 0%, #07080b 70%); transition: opacity 1.2s; letter-spacing: .08em; z-index: 10; }
+  #boot h1 { font-weight: normal; font-size: 28px; letter-spacing: .4em; margin: 0; color: #c9a961; }
+  #boot p { margin: 0; font-style: italic; opacity: .6; font-size: 14px; max-width: 640px; text-align: center; white-space: pre-wrap; }
+  #boot.done { opacity: 0; pointer-events: none; }
+  #boot.rich { gap: 0; background: radial-gradient(ellipse 70% 55% at 50% 48%, #1d1a22 0%, #0e0f16 55%, #06070a 100%); font-family: Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif; }
+  #boot.rich h1 { font-size: clamp(26px, 3.4vw, 44px); letter-spacing: .42em; margin: 18px 0 10px .42em; color: #d6b872; text-shadow: 0 0 28px rgba(214, 170, 90, .35); }
+  #boot.rich p { font-style: normal; opacity: 1; margin-top: 34px; min-height: 52px; display: flex; flex-direction: column; gap: 8px; }
+  #boot.rich p .zh { font-size: 17px; letter-spacing: .3em; margin-right: -.3em; color: #e6dcc4; }
+  #boot.rich p .en { font-size: 13px; font-style: italic; opacity: .55; }
+  #boot.failed p { color: #f0b0a0; }
+  .ld-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ld-sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #f3e6c4; box-shadow: 0 0 6px 1px rgba(255, 220, 160, .5); animation: ldTw 6s ease-in-out infinite; }
+  @keyframes ldTw { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
+  .ld-crest { width: min(520px, 70vw); opacity: .9; }
+  .ld-crest svg { display: block; width: 100%; fill: rgba(201, 169, 97, .07); stroke: rgba(214, 184, 114, .55); stroke-width: 1.2; stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: ldDraw 5s ease-out forwards; }
+  @keyframes ldDraw { to { stroke-dashoffset: 0; } }
+  .ld-sub { font-size: 14px; letter-spacing: .6em; margin-right: -.6em; opacity: .55; }
+  .ld-bar { position: relative; width: min(460px, 72vw); height: 2px; margin-top: 22px; background: rgba(201, 169, 97, .16); }
+  .ld-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #7a5c2a, #e8c983); transition: transform .35s ease-out; box-shadow: 0 0 10px rgba(232, 190, 110, .6); }
+  .ld-glow { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 40%, rgba(255, 245, 220, .8) 50%, transparent 60%); background-size: 200% 100%; animation: ldSheen 2.2s linear infinite; }
+  @keyframes ldSheen { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  .ld-meta { width: min(460px, 72vw); display: flex; justify-content: space-between; margin-top: 12px; font: 12px/1 Georgia, serif; font-variant-numeric: tabular-nums; opacity: .55; letter-spacing: .1em; }
+  .ld-meta span { min-width: 48px; } .ld-meta span:nth-child(2) { text-align: center; } .ld-meta span:last-child { text-align: right; }
+  .ld-steps { width: min(460px, 72vw); display: flex; gap: 3px; margin-top: 14px; height: 3px; }
+  .ld-steps i { flex: 1 1 0; background: rgba(201, 169, 97, .12); transition: background .4s; }
+  .ld-steps i.on { background: rgba(232, 201, 131, .5); animation: ldTw 1.6s ease-in-out infinite; }
+  .ld-steps i.ok { background: rgba(201, 169, 97, .75); animation: none; }
+  #errors { position: fixed; left: 12px; bottom: 12px; max-width: 60vw; max-height: 40vh; overflow: auto; font: 12px/1.4 Consolas, monospace;
+            background: rgba(40, 8, 8, .85); color: #f0c0b0; padding: 8px 10px; white-space: pre-wrap; display: none; z-index: 20; }
+</style>
+<link rel="modulepreload" href="./src/main.js">
+<link rel="modulepreload" href="./src/i18n/lang.js">
+<link rel="modulepreload" href="./src/engine/engine.js">
+<link rel="modulepreload" href="./src/engine/gpu.js">
+<link rel="modulepreload" href="./src/engine/errors.js">
+<link rel="modulepreload" href="./src/engine/renderer.js">
+<link rel="modulepreload" href="./src/engine/math.js">
+<link rel="modulepreload" href="./src/engine/uniforms.js">
+<link rel="modulepreload" href="./src/engine/shaders/common.js">
+<link rel="modulepreload" href="./src/engine/shaders/materials.js">
+<link rel="modulepreload" href="./src/engine/shaders/fallbacks.js">
+<link rel="modulepreload" href="./src/engine/shaders/smoke.js">
+<link rel="modulepreload" href="./src/engine/shaders/mesh.js">
+<link rel="modulepreload" href="./src/engine/geometry.js">
+<link rel="modulepreload" href="./src/engine/materials.js">
+<link rel="modulepreload" href="./src/engine/scene.js">
+<link rel="modulepreload" href="./src/engine/lights.js">
+<link rel="modulepreload" href="./src/engine/post.js">
+<link rel="modulepreload" href="./src/engine/particles.js">
+<link rel="modulepreload" href="./src/engine/debugDraw.js">
+<link rel="modulepreload" href="./src/engine/noise.js">
+<link rel="modulepreload" href="./src/engine/camera.js">
+<link rel="modulepreload" href="./src/engine/clock.js">
+<link rel="modulepreload" href="./src/engine/worldState.js">
+<link rel="modulepreload" href="./src/engine/events.js">
+<link rel="modulepreload" href="./src/engine/input.js">
+<link rel="modulepreload" href="./src/engine/modules.js">
+<link rel="modulepreload" href="./src/engine/cache.js">
+<link rel="modulepreload" href="./src/engine/pack.js">
+<link rel="modulepreload" href="./src/engine/precompile.js">
+<link rel="modulepreload" href="./src/engine/lazyPipes.js">
+<link rel="modulepreload" href="./src/engine/automation.js">
+<link rel="modulepreload" href="./src/engine/flyCamera.js">
+<link rel="modulepreload" href="./src/world/index.js">
+<link rel="modulepreload" href="./src/world/plan.js">
+<link rel="modulepreload" href="./src/world/plan/constants.js">
+<link rel="modulepreload" href="./src/world/plan/geom.js">
+<link rel="modulepreload" href="./src/world/plan/geography.js">
+<link rel="modulepreload" href="./src/world/plan/castle.js">
+<link rel="modulepreload" href="./src/world/plan/rooms.js">
+<link rel="modulepreload" href="./src/world/plan/interiorFinish.js">
+<link rel="modulepreload" href="./src/world/plan/views.js">
+<link rel="modulepreload" href="./src/world/terrain.js">
+<link rel="modulepreload" href="./src/world/terrainBase.js">
+<link rel="modulepreload" href="./src/world/collision.js">
+<link rel="modulepreload" href="./src/world/nav.js">
+<link rel="modulepreload" href="./src/world/navBuild.js">
+<link rel="modulepreload" href="./src/world/interact.js">
+<link rel="modulepreload" href="./src/modules/manifest.js">
+<link rel="modulepreload" href="./src/engine/loader.js">
+<link rel="modulepreload" href="./src/intro/intro.js">
+<link rel="modulepreload" href="./src/intro/loading.js">
+<link rel="modulepreload" href="./src/modules/castle/index.js">
+<link rel="modulepreload" href="./src/modules/castle/main.js">
+<link rel="modulepreload" href="./src/modules/castle/core/ctx.js">
+<link rel="modulepreload" href="./src/modules/castle/core/geo.js">
+<link rel="modulepreload" href="./src/modules/castle/mat/materials.js">
+<link rel="modulepreload" href="./src/modules/castle/mat/layout.js">
+<link rel="modulepreload" href="./src/modules/castle/mat/shaderCommon.js">
+<link rel="modulepreload" href="./src/modules/castle/mat/bake.js">
+<link rel="modulepreload" href="./src/modules/castle/core/volume.js">
+<link rel="modulepreload" href="./src/modules/castle/core/commit.js">
+<link rel="modulepreload" href="./src/modules/castle/core/merge.js">
+<link rel="modulepreload" href="./src/modules/castle/build/castle.js">
+<link rel="modulepreload" href="./src/modules/castle/build/site.js">
+<link rel="modulepreload" href="./src/modules/castle/build/styles.js">
+<link rel="modulepreload" href="./src/modules/castle/build/windows.js">
+<link rel="modulepreload" href="./src/modules/castle/kit/arch.js">
+<link rel="modulepreload" href="./src/modules/castle/kit/tracery.js">
+<link rel="modulepreload" href="./src/modules/castle/kit/parts.js">
+<link rel="modulepreload" href="./src/modules/castle/kit/ornament.js">
+<link rel="modulepreload" href="./src/modules/castle/mat/art.js">
+<link rel="modulepreload" href="./src/modules/castle/core/backing.js">
+<link rel="modulepreload" href="./src/modules/castle/core/night.js">
+<link rel="modulepreload" href="./src/world/ownership.js">
+<link rel="modulepreload" href="./src/modules/castle/build/kitlib.js">
+<link rel="modulepreload" href="./src/modules/castle/build/articulate.js">
+<link rel="modulepreload" href="./src/modules/castle/build/walls.js">
+<link rel="modulepreload" href="./src/modules/castle/build/facade.js">
+<link rel="modulepreload" href="./src/modules/castle/build/found.js">
+<link rel="modulepreload" href="./src/modules/castle/build/roofs.js">
+<link rel="modulepreload" href="./src/modules/castle/build/orders.js">
+<link rel="modulepreload" href="./src/modules/castle/build/towers.js">
+<link rel="modulepreload" href="./src/modules/castle/build/caps.js">
+<link rel="modulepreload" href="./src/modules/castle/build/accrete.js">
+<link rel="modulepreload" href="./src/modules/castle/build/ranges.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/index.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/hall.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/common.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/core.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/towers.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/houses.js">
+<link rel="modulepreload" href="./src/modules/castle/build/heroes/more.js">
+<link rel="modulepreload" href="./src/modules/castle/build/extras.js">
+<link rel="modulepreload" href="./src/modules/castle/build/skyline.js">
+<link rel="modulepreload" href="./src/modules/castle/build/bridges.js">
+<link rel="modulepreload" href="./src/modules/castle/build/cliff.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/util.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/kit.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/mouth.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/crag.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/tunnel.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/basin.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/passage.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/exit.js">
+<link rel="modulepreload" href="./src/modules/castle/build/harbour/shade.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/site.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/util.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/cloister.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/dress.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/props.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/mats.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/green.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/features.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/paving.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/layouts.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/layouts2.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/layouts3.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/works.js">
+<link rel="modulepreload" href="./src/modules/castle/build/courts/foreign.js">
+<link rel="modulepreload" href="./src/modules/castle/build/outworks.js">
+<link rel="modulepreload" href="./src/modules/castle/build/junction.js">
+<link rel="modulepreload" href="./src/modules/castle/life/probe.js">
+<link rel="modulepreload" href="./src/modules/castle/build/clear.js">
+<link rel="modulepreload" href="./src/modules/castle/core/clip.js">
+<link rel="modulepreload" href="./src/modules/castle/build/finish.js">
+<link rel="modulepreload" href="./src/modules/castle/core/link.js">
+<link rel="modulepreload" href="./src/modules/castle/build/views.js">
+<link rel="modulepreload" href="./src/modules/characters/index.js">
+<link rel="modulepreload" href="./src/modules/characters/main.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/sim.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/router.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/util.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/space.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/places.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/grounds.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/courts.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/people.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/names.js">
+<link rel="modulepreload" href="./src/modules/characters/contract.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/schedule.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/flight.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/behave.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/speech.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/lighting.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/stage.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/api.js">
+<link rel="modulepreload" href="./src/modules/characters/fx.js">
+<link rel="modulepreload" href="./src/modules/characters/bedding.js">
+<link rel="modulepreload" href="./src/modules/characters/sim/visibility.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/index.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/main.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/render.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/pack.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/textures.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/shader.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/geo.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/util.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/rig.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/airspace.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/prewarm.js">
+<link rel="modulepreload" href="./src/modules/characters-creatures/core/catalog.js">
+<link rel="modulepreload" href="./src/modules/gameplay/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay/app.js">
+<link rel="modulepreload" href="./src/modules/gameplay/keymap.js">
+<link rel="modulepreload" href="./src/modules/gameplay/util.js">
+<link rel="modulepreload" href="./src/modules/gameplay/names.js">
+<link rel="modulepreload" href="./src/modules/gameplay/services.js">
+<link rel="modulepreload" href="./src/modules/gameplay/physics.js">
+<link rel="modulepreload" href="./src/modules/gameplay/places.js">
+<link rel="modulepreload" href="./src/modules/gameplay/walk.js">
+<link rel="modulepreload" href="./src/modules/gameplay/interaction.js">
+<link rel="modulepreload" href="./src/modules/gameplay/fly.js">
+<link rel="modulepreload" href="./src/modules/gameplay/owl.js">
+<link rel="modulepreload" href="./src/modules/gameplay/cinematic.js">
+<link rel="modulepreload" href="./src/modules/gameplay/director.js">
+<link rel="modulepreload" href="./src/modules/gameplay/timelapse.js">
+<link rel="modulepreload" href="./src/modules/gameplay/sandbox.js">
+<link rel="modulepreload" href="./src/modules/gameplay/fx.js">
+<link rel="modulepreload" href="./src/modules/gameplay/broom.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/dom.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/style.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/textures.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/panels.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/debug.js">
+<link rel="modulepreload" href="./src/modules/gameplay/ui/map.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/mixer.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/dsp.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/sfx.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/beds.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/music.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/instruments.js">
+<link rel="modulepreload" href="./src/modules/gameplay-audio/bank.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/overlay.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/core.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/curve.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/rig.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/world.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/stage.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/sound.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/kit.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/atmos.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/black_lake.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/common.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/candle_galaxy.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/blizzard.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/stairs_awaken.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/year.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/tour.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/shots.js">
+<link rel="modulepreload" href="./src/modules/gameplay-cinema/films/ambient.js">
+<link rel="modulepreload" href="./src/modules/gameplay-letter/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay-letter/main.js">
+<link rel="modulepreload" href="./src/modules/gameplay-letter/timeline.js">
+<link rel="modulepreload" href="./src/modules/gameplay-letter/ui.js">
+<link rel="modulepreload" href="./src/modules/gameplay-touch/index.js">
+<link rel="modulepreload" href="./src/modules/gameplay-touch/device.js">
+<link rel="modulepreload" href="./src/modules/interiors/index.js">
+<link rel="modulepreload" href="./src/modules/interiors/app.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/world.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/solve.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/poly.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/space.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/links.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/stairs.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/navigate.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/collide.js">
+<link rel="modulepreload" href="./src/modules/interiors/fabric/style.js">
+<link rel="modulepreload" href="./src/modules/interiors/core/geo.js">
+<link rel="modulepreload" href="./src/modules/interiors/core/matdefs.js">
+<link rel="modulepreload" href="./src/modules/interiors/core/texdefs.js">
+<link rel="modulepreload" href="./src/modules/interiors/fabric/shell.js">
+<link rel="modulepreload" href="./src/modules/interiors/fabric/arch.js">
+<link rel="modulepreload" href="./src/modules/interiors/fabric/stairmesh.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/room.js">
+<link rel="modulepreload" href="./src/modules/interiors/core/fx.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/kit.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/render.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/visibility.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/occluder.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/meshprep.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/items.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/doors.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/stairs.js">
+<link rel="modulepreload" href="./src/modules/interiors/core/materials.js">
+<link rel="modulepreload" href="./src/modules/interiors/core/textures.js">
+<link rel="modulepreload" href="./src/modules/interiors/content.js">
+<link rel="modulepreload" href="./src/modules/interiors/kit/props.js">
+<link rel="modulepreload" href="./src/modules/interiors/kit/lighting.js">
+<link rel="modulepreload" href="./src/modules/interiors/kit/fixtures.js">
+<link rel="modulepreload" href="./src/modules/interiors/kit/generic.js">
+<link rel="modulepreload" href="./src/modules/interiors/kit/furnish.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/snapshot.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/coexist.js">
+<link rel="modulepreload" href="./src/modules/interiors/runtime/testing.js">
+<link rel="modulepreload" href="./src/modules/interiors/layout/walktest.js">
+<link rel="modulepreload" href="./src/modules/interiors-enchanted/index.js">
+<link rel="modulepreload" href="./src/modules/interiors-enchanted/layout.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/index.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/main.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/materials.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/texgen.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/texstore.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/bc7.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/shader.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/kit.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/art.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/fx.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/room.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/iface.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/doors.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/arch.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/builders.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/coexist.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/views.js">
+<link rel="modulepreload" href="./src/modules/interiors-halls/paintjobs.js">
+<link rel="modulepreload" href="./src/modules/rendering/index.js">
+<link rel="modulepreload" href="./src/modules/rendering/main.js">
+<link rel="modulepreload" href="./src/modules/rendering/common.js">
+<link rel="modulepreload" href="./src/modules/rendering/environment.js">
+<link rel="modulepreload" href="./src/modules/rendering/util.js">
+<link rel="modulepreload" href="./src/modules/rendering/atmo.js">
+<link rel="modulepreload" href="./src/modules/rendering/cloudnoise.js">
+<link rel="modulepreload" href="./src/modules/rendering/cloudlayout.js">
+<link rel="modulepreload" href="./src/modules/rendering/clouds.js">
+<link rel="modulepreload" href="./src/modules/rendering/cloudmodel.js">
+<link rel="modulepreload" href="./src/modules/rendering/sky.js">
+<link rel="modulepreload" href="./src/modules/rendering/worldmaps.js">
+<link rel="modulepreload" href="./src/modules/rendering/rooms.js">
+<link rel="modulepreload" href="./src/modules/rendering/gi.js">
+<link rel="modulepreload" href="./src/modules/rendering/atmosphere.js">
+<link rel="modulepreload" href="./src/modules/rendering/shadows.js">
+<link rel="modulepreload" href="./src/modules/rendering/lighting.js">
+<link rel="modulepreload" href="./src/modules/rendering/weathering.js">
+<link rel="modulepreload" href="./src/modules/rendering/ao.js">
+<link rel="modulepreload" href="./src/modules/rendering/locallights.js">
+<link rel="modulepreload" href="./src/modules/rendering/precipitation.js">
+<link rel="modulepreload" href="./src/modules/rendering/footprints.js">
+<link rel="modulepreload" href="./src/modules/rendering/lightning.js">
+<link rel="modulepreload" href="./src/modules/rendering/post.js">
+<link rel="modulepreload" href="./src/modules/rendering/hiz.js">
+<link rel="modulepreload" href="./src/modules/rendering/patterns.js">
+<link rel="modulepreload" href="./src/modules/rendering/adapters.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_index.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_environment.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_util.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_sky.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_shadows.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_lighting.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_atmosphere.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_weathering.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_ao.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_precipitation.js">
+<link rel="modulepreload" href="./src/modules/rendering/legacy_post.js">
+<link rel="modulepreload" href="./src/modules/terrain/index.js">
+<link rel="modulepreload" href="./src/modules/terrain/data.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/grid.js">
+<link rel="modulepreload" href="./src/modules/terrain/layout.js">
+<link rel="modulepreload" href="./src/modules/terrain/cache.js">
+<link rel="modulepreload" href="./src/modules/terrain/refine.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/ecology.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/noise.js">
+<link rel="modulepreload" href="./src/modules/terrain/shared.wgsl.js">
+<link rel="modulepreload" href="./src/modules/terrain/util.js">
+<link rel="modulepreload" href="./src/modules/terrain/water/index.js">
+<link rel="modulepreload" href="./src/modules/terrain/water/course.js">
+<link rel="modulepreload" href="./src/modules/terrain/water/shaders.js">
+<link rel="modulepreload" href="./src/modules/terrain/texgen.js">
+<link rel="modulepreload" href="./src/modules/terrain/water/cascade.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/chute.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/crags.js">
+<link rel="modulepreload" href="./src/modules/terrain/terrainMesh.js">
+<link rel="modulepreload" href="./src/modules/terrain/terrainShader.js">
+<link rel="modulepreload" href="./src/modules/terrain/farShadow.js">
+<link rel="modulepreload" href="./src/modules/terrain/light.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/forest.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/species.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/leafTex.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/treeGen.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/barkTex.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/treeShader.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/treeHooks.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/impostor.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/impostorShader.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/scatter.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/grass.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/cover.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/coverGeo.js">
+<link rel="modulepreload" href="./src/modules/terrain/rocks.js">
+<link rel="modulepreload" href="./src/modules/terrain/rockShader.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/geology.js">
+<link rel="modulepreload" href="./src/modules/terrain/veg/fallingLeaves.js">
+<link rel="modulepreload" href="./src/modules/terrain/service.js">
+<link rel="modulepreload" href="./src/modules/terrain/views.js">
+<link rel="modulepreload" href="./src/modules/terrain/coexist.js">
+<link rel="modulepreload" href="./src/modules/terrain/gen/mesher.js">
+<link rel="modulepreload" href="./src/modules/terrain/exclude.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/index.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/main.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/shading.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/textures.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/atlas.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/fx.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/site.js">
+<link rel="modulepreload" href="./src/modules/terrain-grounds/geo.js">
+<link rel="modulepreload" href="./src/modules/water/index.js">
+<link rel="modulepreload" href="./src/modules/water/core.js">
+<link rel="modulepreload" href="./src/modules/water/util.js">
+<link rel="modulepreload" href="./src/modules/water/field.js">
+<link rel="modulepreload" href="./src/modules/water/waves.js">
+<link rel="modulepreload" href="./src/modules/water/fft.js">
+<link rel="modulepreload" href="./src/modules/water/textures.js">
+<link rel="modulepreload" href="./src/modules/water/caustics.js">
+<link rel="modulepreload" href="./src/modules/water/sim.js">
+<link rel="modulepreload" href="./src/modules/water/grid.js">
+<link rel="modulepreload" href="./src/modules/water/reflect.js">
+<link rel="modulepreload" href="./src/modules/water/refract.js">
+<link rel="modulepreload" href="./src/modules/water/common.js">
+<link rel="modulepreload" href="./src/modules/water/hull.js">
+<link rel="modulepreload" href="./src/modules/water/horizon.js">
+<link rel="modulepreload" href="./src/modules/water/surfaceShader.js">
+<link rel="modulepreload" href="./src/modules/water/optics.js">
+<link rel="modulepreload" href="./src/modules/water/below.js">
+<link rel="modulepreload" href="./src/modules/water/mass.js">
+<link rel="modulepreload" href="./src/modules/water/underwaterShader.js">
+<link rel="modulepreload" href="./src/modules/water/interact.js">
+<link rel="modulepreload" href="./src/modules/water/fx.js">
+<link rel="modulepreload" href="./src/modules/water/leaves.js">
+<link rel="modulepreload" href="./src/modules/water/bed.js">
+<link rel="modulepreload" href="./src/modules/water/geo.js">
+<link rel="modulepreload" href="./src/modules/water/village.js">
+<link rel="modulepreload" href="./src/modules/water/villageGeo.js">
+<link rel="modulepreload" href="./src/modules/water/idol.js">
+<link rel="modulepreload" href="./src/modules/water/sculpt.js">
+<link rel="modulepreload" href="./src/modules/water/villageShader.js">
+<link rel="modulepreload" href="./src/modules/water/boats.js">
+<link rel="modulepreload" href="./src/modules/water/boatModel.js">
+<link rel="modulepreload" href="./src/modules/water/boatShader.js">
+<link rel="modulepreload" href="./src/modules/water/moorings.js">
+<link rel="modulepreload" href="./src/modules/water/dock.js">
+<link rel="modulepreload" href="./src/modules/water/controls.js">
+<link rel="modulepreload" href="./src/modules/water/idolCache.js">
+<link rel="modulepreload" href="./src/modules/water-magic/index.js">
+<link rel="modulepreload" href="./src/modules/water-magic/fx.js">
+<link rel="modulepreload" href="./src/modules/water-magic/fxshaders.js">
+<link rel="modulepreload" href="./src/modules/water-magic/util.js">
+<link rel="modulepreload" href="./src/modules/water-magic/kit.js">
+<link rel="modulepreload" href="./src/modules/water-magic/model.js">
+<link rel="modulepreload" href="./src/modules/water-magic/wand.js">
+<link rel="modulepreload" href="./src/modules/water-magic/props.js">
+<link rel="modulepreload" href="./src/modules/water-magic/propmodels.js">
+<link rel="modulepreload" href="./src/modules/water-magic/objects.js">
+<link rel="modulepreload" href="./src/modules/water-magic/runes.js">
+<link rel="modulepreload" href="./src/modules/water-magic/patronus.js">
+<link rel="modulepreload" href="./src/modules/water-magic/spells.js">
+<link rel="modulepreload" href="./src/modules/water-magic/spells2.js">
+<link rel="modulepreload" href="./src/modules/water-magic/ambient.js">
+<link rel="modulepreload" href="./src/modules/water-magic/scatter.js">
+<link rel="modulepreload" href="./src/modules/water-physics/index.js">
+<link rel="modulepreload" href="./src/modules/water-physics/world.js">
+<link rel="modulepreload" href="./src/modules/water-physics/collide.js">
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="ui"></div>
+<div id="boot"><h1>HOGWARTS</h1><p id="bootmsg">Kindling the candles…</p></div>
+<div id="errors"></div>
+<script>
+  window.addEventListener('error', function (e) {
+    if (!window.hogwarts) { window.__hogwartsFatal = e.message || 'Failed to load scripts'; document.getElementById('bootmsg').textContent = window.__hogwartsFatal; }
+  });
+</script>
+<script type="module" src="./src/modules/gameplay-touch/preboot.js"></script>
+<script type="module" src="./src/intro/intro.js"></script>
+<script type="module" src="./src/main.js" onerror="window.__hogwartsFatal='Failed to load src/main.js';document.getElementById('bootmsg').textContent=window.__hogwartsFatal"></script>
+</body>
+</html>

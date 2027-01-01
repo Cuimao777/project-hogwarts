@@ -1,0 +1,12 @@
+// One-stop import for content packs: import { ... } from '../../lib.js';
+export * from './core/geo.js';
+export * from './fabric/arch.js';
+export * from './kit/props.js';
+export * from './kit/fixtures.js';
+export * from './kit/furnish.js';
+export * from './kit/build.js';
+export { defaultFixtures, mountNear } from './kit/lighting.js';
+export { genericDress } from './kit/generic.js';
+export { defineMat, MATS } from './core/matdefs.js';
+export { FxGeo, SPRITE } from './core/fx.js';
+export { W_CASTLE } from './fabric/shell.js';

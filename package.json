@@ -15,6 +15,9 @@
     "map": "node tools/planmap.mjs",
     "web:build": "node web/build.mjs",
     "web:start": "node web/server.mjs",
-    "web:test": "node web/build.mjs && node web/test.mjs"
+    "web:test": "node web/build.mjs && node web/test.mjs",
+    "web:app": "node web/app.mjs",
+    "web:app:start": "node web/server.mjs --root web/app",
+    "web:app:test": "node web/app.mjs && node web/app.test.mjs"
   }
 }
