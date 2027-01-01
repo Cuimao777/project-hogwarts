@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:#efe4c8;background:#05060a;font-family:Garamond,'Palatino Linotype',Georgia,'Noto Serif SC','Songti SC','STSong',serif;text-align:center}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,5,12,.35),rgba(3,5,12,.45) 35%,rgba(3,5,12,.92) 78%),url(/media/poster.jpg) center 30%/cover no-repeat}
+header{display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:max(14px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 0 20px;min-height:52px}
+#who{display:flex;align-items:center;gap:10px;font-size:15px}
+#who[hidden],[hidden]{display:none!important}
+#avatar{border-radius:50%;border:1px solid rgba(214,184,114,.6);object-fit:cover}
+.link{font:inherit;font-size:15px;color:#e8c983;background:rgba(0,0,0,.35);border:1px solid rgba(214,184,114,.4);padding:6px 12px;cursor:pointer}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:40px 20px 28px}
+.eyebrow{letter-spacing:.7em;margin:0 -.7em -14px 0;font-size:clamp(13px,1.6vw,18px);text-shadow:0 2px 8px #000}
+h1{margin:0 -.12em 0 0;font-weight:normal;font-size:clamp(40px,8vw,104px);letter-spacing:.12em;line-height:1;color:#e8c983;text-shadow:0 4px 24px #000,0 0 40px rgba(232,190,110,.3)}
+.lede{margin:0;max-width:560px;font-size:clamp(17px,2vw,22px);font-style:italic;line-height:1.45;text-shadow:0 2px 10px #000}
+html[data-lang=zh] .lede{font-style:normal}
+#notice{margin:0;max-width:520px;padding:10px 16px;background:rgba(60,20,14,.7);border:1px solid rgba(240,176,160,.5);color:#f6d2c6;font-size:15px}
+section{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:18px;letter-spacing:.06em;color:#efe4c8;background:rgba(10,10,14,.6);border:1px solid rgba(214,184,114,.55);padding:12px 28px;min-height:48px;cursor:pointer;text-decoration:none;transition:background .25s,box-shadow .25s}
+.btn:hover,.btn:focus-visible{background:rgba(90,64,28,.6);outline:none;box-shadow:0 0 28px rgba(232,190,110,.3)}
+.btn.primary{background:#f4efe4;color:#111;border-color:#f4efe4;font-size:20px;padding:14px 36px}
+.btn.primary:hover,.btn.primary:focus-visible{background:#fff;box-shadow:0 0 34px rgba(255,240,210,.45)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fine{margin:0;max-width:560px;font-size:14px;line-height:1.5;opacity:.75}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%;max-width:680px}
+.card{position:relative;flex:1 1 260px;display:flex;flex-direction:column;gap:8px;padding:22px 20px 18px;color:inherit;text-decoration:none;background:rgba(12,10,8,.72);border:1px solid rgba(214,184,114,.45);transition:border-color .25s,transform .25s}
+.card:hover,.card:focus-visible{border-color:#e8c983;transform:translateY(-2px);outline:none}
+.card b{font-weight:normal;font-size:23px;letter-spacing:.06em;color:#e8c983}
+.card span{font-size:15px;line-height:1.5;opacity:.85}
+.card em{display:none;position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#7c2a1c;color:#f6e7c1;padding:3px 10px}
+.card.rec{background:radial-gradient(ellipse at 50% 40%,#ecdcba,#d3bb8c);color:#2e2015;border-color:#6f552c}
+.card.rec b{color:#7c2a1c}.card.rec em{display:block}
+.card.off{opacity:.4;pointer-events:none}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:10px 20px max(18px,env(safe-area-inset-bottom));font-size:14px;opacity:.85}
+footer a{color:#e8c983}
+footer small{flex-basis:100%;opacity:.55;font-size:12px}
+dialog{padding:0;border:0;background:#000;width:min(100vw,160vh);max-width:100vw;overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog video{display:block;width:100%;max-height:92vh}
+#close{position:absolute;right:8px;top:8px;width:40px;height:40px;font-size:26px;line-height:1;color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4);cursor:pointer}

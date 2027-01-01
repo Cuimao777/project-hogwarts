@@ -6,7 +6,7 @@
   window.__hogwartsHosted = true;
   window.fetch = function (input, init) {
     var u = typeof input === 'string' ? input : input && input.url;
-    if (u && u.indexOf('/__') === 0) {
+    if (u && u.indexOf('/__') === 0 && u.indexOf('/__cursor/') !== 0) {
       var url = new URL(u, location.href);
       if (url.pathname === '/__modules') return json(M.modules);
       if (url.pathname === '/__versions') {

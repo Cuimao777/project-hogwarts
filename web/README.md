@@ -16,3 +16,21 @@ npm run web:test    # add -- --browser for a full browser run
 | `site/` | Landing page. |
 
 Any static host can serve `web/out/` at the root of a domain.
+
+## Grok Build Apps
+
+`web/app/` is the folder published as a Grok Build app. It is generated and committed, because the platform only uploads committed files.
+
+```
+npm run web:app         # regenerates web/app/
+npm run web:app:start   # serves it locally
+npm run web:app:test    # regenerates and checks it
+```
+
+`app.mjs` runs `build.mjs` and then:
+
+- moves the trailer, the loading music and every `.bin` cache to `web/app/__cursor/assets/`, and points the built code there. This keeps the upload under the 50 MB gzipped limit. The folder is gitignored, so run `npm run web:app` before each publish.
+- maps `/play` and `/lite` to `play.html` and `lite.html` in `vercel.json`, with small redirect pages as a fallback.
+- leaves `og:image` relative. The platform makes it absolute.
+
+After changing the game, run `npm run web:app:test`, commit `web/app/` and publish again.
