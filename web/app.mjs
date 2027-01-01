@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { packSources } from './pack.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, 'app');
@@ -80,6 +81,8 @@ async function load(url) {
     else if (/\.(bin|mp4)$/.test(e.name) && !f.startsWith(at(ASSETS))) throw new Error(`large file left in the upload: ${f}`);
   }
 })(OUT);
+
+packSources(OUT);
 
 // Link preview. The platform turns the relative path into an absolute URL.
 patch('index.html', '<meta property="og:image" content="/media/og.jpg">',

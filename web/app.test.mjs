@@ -37,6 +37,13 @@ try {
   }
   ok('pages, rewrites and media ranges');
 
+  const play = read('play.html');
+  assert.ok(!/modulepreload|type="module"/.test(play), 'play.html must not request modules before the service worker controls it');
+  const version = /const V = '([0-9a-f]+)'/.exec(read('boot.js'))[1];
+  const pack = JSON.parse(read(`pack/src-${version}.json`));
+  for (const f of files.filter((f) => f.startsWith('src/') && /\.(js|json)$/.test(f))) assert.equal(pack['/' + f], read(f), f);
+  ok(`${Object.keys(pack).length} source files in one pack`);
+
   // Run the page shim and the patched loaders against the server.
   const window = { fetch: (u, o) => realFetch(base + new URL(u, base).pathname, o) };
   vm.runInNewContext(read('src/hosted.js'), { window, location: { href: base + '/play' }, URL, Response, Promise, JSON });

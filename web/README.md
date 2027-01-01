@@ -13,6 +13,7 @@ npm run web:test    # add -- --browser for a full browser run
 | `build.mjs` | Copies the game into `web/out/`. |
 | `shim.js` | Injected into `play.html`. Answers the dev server's `/__*` endpoints in the browser. |
 | `server.mjs` | Optional Node static server with gzip and byte ranges. |
+| `app.mjs`, `pack.mjs` | Build for Grok Build Apps in `web/app/`. The game sources are downloaded as one pack and served by a service worker, because the host rate-limits hundreds of module requests. |
 | `site/` | Landing page. |
 
 Any static host can serve `web/out/` at the root of a domain.
