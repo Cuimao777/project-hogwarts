@@ -1,0 +1,12 @@
+[
+  { "out": "captures/phase1/01_day_establishing.png", "view": "establishing", "time": 15.5, "weather": "partlycloudy", "season": "summer" },
+  { "out": "captures/phase1/02_dusk_lake.png", "view": "lake", "time": 17.9, "weather": "partlycloudy", "season": "autumn" },
+  { "out": "captures/phase1/03_night_lake.png", "view": "lake_low", "time": 22, "weather": "moonlit", "season": "autumn" },
+  { "out": "captures/phase1/04_reveal.png", "view": "s1_reveal", "time": 22.5, "weather": "moonlit", "season": "autumn" },
+  { "out": "captures/phase1/05_aerial_autumn.png", "view": "aerial", "time": 13, "weather": "clear", "season": "autumn" },
+  { "out": "captures/phase1/06_winter.png", "view": "s5_year", "time": 12.5, "weather": "aftersnow", "season": "winter" },
+  { "out": "captures/phase1/07_gorge.png", "view": "gorge", "time": 11, "weather": "cloudy", "season": "summer" },
+  { "out": "captures/phase1/08_front.png", "view": "aerial_north", "time": 9, "weather": "partlycloudy", "season": "spring" },
+  { "out": "captures/phase1/09_great_hall_blockout.png", "view": "great_hall_ceiling", "time": 23, "weather": "starry", "season": "autumn" },
+  { "out": "captures/phase1/10_golden_hour.png", "view": "west", "time": 18.6, "weather": "partlycloudy", "season": "summer" }
+]

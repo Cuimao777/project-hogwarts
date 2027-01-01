@@ -1,0 +1,17 @@
+{
+  "name": "project-hogwarts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PROJECT HOGWARTS - real-time WebGPU world",
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "capture": "node tools/capture.mjs",
+    "test": "node tools/selftest.mjs",
+    "test:gpu": "node tools/selftest-gpu.mjs && node tools/smoke.mjs",
+    "test:engine": "node tools/selftest-gpu.mjs",
+    "test:smoke": "node tools/smoke.mjs",
+    "bench": "node tools/bench.mjs",
+    "map": "node tools/planmap.mjs"
+  }
+}

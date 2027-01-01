@@ -1,0 +1,2641 @@
+{
+ "date": "2027-01-01T19:29:30.007Z",
+ "res": [
+  1920,
+  1080
+ ],
+ "quality": "high",
+ "frames": 300,
+ "gpuBefore": {
+  "util": 6,
+  "usedMB": 2912,
+  "totalMB": 16303
+ },
+ "segments": {
+  "lake_reveal": {
+   "staged": 0,
+   "enterMs": 357,
+   "cutMs": 27,
+   "room": null,
+   "runs": [
+    {
+     "fps": 216.9,
+     "frameMs": 4.61,
+     "low1": 131.1,
+     "frame": {
+      "avg": 4.58,
+      "p10": 2.5,
+      "p50": 4.4,
+      "p99": 7.4,
+      "worst1": 7.63,
+      "max": 7.8
+     },
+     "cpu": {
+      "avg": 1.74,
+      "p10": 1.4,
+      "p50": 1.7,
+      "p99": 3,
+      "worst1": 3.13,
+      "max": 3.3
+     },
+     "gpu": {
+      "avg": 4.56,
+      "p10": 4.38,
+      "p50": 4.55,
+      "p99": 4.94,
+      "worst1": 4.97,
+      "max": 5
+     },
+     "gpuSum": {
+      "avg": 4.15,
+      "p10": 3.9,
+      "p50": 4.16,
+      "p99": 4.61,
+      "worst1": 4.66,
+      "max": 4.7
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.69,
+     "ren": 1.02,
+     "draws": 1438,
+     "mtris": 1.57,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.15,
+      "water": 0.11,
+      "characters-creatures": 0.11,
+      "terrain": 0.05
+     },
+     "passes": {
+      "opaque": 1.37,
+      "rx.clouds": 0.45,
+      "lakeReflection.opaque": 0.38,
+      "prepass": 0.22,
+      "water.surface": 0.21,
+      "lakeReflection.prepass": 0.17
+     },
+     "spikes": [],
+     "vramMB": 5414.9,
+     "npcsNear": 0,
+     "lights": 71,
+     "room": null
+    },
+    {
+     "fps": 216,
+     "frameMs": 4.63,
+     "low1": 123.9,
+     "frame": {
+      "avg": 4.61,
+      "p10": 2.4,
+      "p50": 4.4,
+      "p99": 8,
+      "worst1": 8.07,
+      "max": 8.2
+     },
+     "cpu": {
+      "avg": 1.58,
+      "p10": 1.3,
+      "p50": 1.5,
+      "p99": 2.9,
+      "worst1": 3.1,
+      "max": 3.3
+     },
+     "gpu": {
+      "avg": 4.58,
+      "p10": 4.41,
+      "p50": 4.57,
+      "p99": 4.96,
+      "worst1": 5.03,
+      "max": 5.1
+     },
+     "gpuSum": {
+      "avg": 4.18,
+      "p10": 3.93,
+      "p50": 4.19,
+      "p99": 4.57,
+      "worst1": 4.64,
+      "max": 4.7
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.57,
+     "ren": 0.98,
+     "draws": 1438,
+     "mtris": 1.56,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.14,
+      "characters-creatures": 0.1,
+      "water": 0.07,
+      "terrain": 0.05
+     },
+     "passes": {
+      "opaque": 1.36,
+      "rx.clouds": 0.46,
+      "lakeReflection.opaque": 0.38,
+      "prepass": 0.22,
+      "water.surface": 0.22,
+      "lakeReflection.prepass": 0.17
+     },
+     "spikes": [],
+     "vramMB": 5392.2,
+     "npcsNear": 0,
+     "lights": 71,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 47,
+    "usedMB": 9547,
+    "totalMB": 16303
+   }
+  },
+  "aerial": {
+   "staged": 0,
+   "enterMs": 373,
+   "cutMs": 14,
+   "room": null,
+   "runs": [
+    {
+     "fps": 195.9,
+     "frameMs": 5.11,
+     "low1": 119,
+     "frame": {
+      "avg": 5.07,
+      "p10": 2.7,
+      "p50": 4.7,
+      "p99": 8.1,
+      "worst1": 8.4,
+      "max": 8.9
+     },
+     "cpu": {
+      "avg": 1.8,
+      "p10": 1.5,
+      "p50": 1.7,
+      "p99": 2.8,
+      "worst1": 2.87,
+      "max": 2.9
+     },
+     "gpu": {
+      "avg": 5.05,
+      "p10": 4.83,
+      "p50": 5.04,
+      "p99": 5.56,
+      "worst1": 5.58,
+      "max": 5.6
+     },
+     "gpuSum": {
+      "avg": 4.63,
+      "p10": 4.39,
+      "p50": 4.65,
+      "p99": 5.21,
+      "worst1": 5.24,
+      "max": 5.3
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.63,
+     "ren": 1.16,
+     "draws": 1523,
+     "mtris": 1.33,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.18,
+      "characters-creatures": 0.13,
+      "water": 0.06
+     },
+     "passes": {
+      "opaque": 2.09,
+      "lakeReflection.opaque": 0.45,
+      "water.surface": 0.29,
+      "prepass": 0.24,
+      "lakeReflection.prepass": 0.17
+     },
+     "spikes": [],
+     "vramMB": 5392.2,
+     "npcsNear": 0,
+     "lights": 1,
+     "room": null
+    },
+    {
+     "fps": 195,
+     "frameMs": 5.13,
+     "low1": 124.5,
+     "frame": {
+      "avg": 5.09,
+      "p10": 3,
+      "p50": 4.8,
+      "p99": 7.7,
+      "worst1": 8.03,
+      "max": 8.3
+     },
+     "cpu": {
+      "avg": 1.74,
+      "p10": 1.4,
+      "p50": 1.7,
+      "p99": 2.6,
+      "worst1": 2.67,
+      "max": 2.8
+     },
+     "gpu": {
+      "avg": 5.07,
+      "p10": 4.84,
+      "p50": 5.07,
+      "p99": 5.61,
+      "worst1": 5.65,
+      "max": 5.7
+     },
+     "gpuSum": {
+      "avg": 4.65,
+      "p10": 4.4,
+      "p50": 4.65,
+      "p99": 5.16,
+      "worst1": 5.17,
+      "max": 5.2
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.59,
+     "ren": 1.12,
+     "draws": 1523,
+     "mtris": 1.33,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.16,
+      "characters-creatures": 0.12,
+      "water": 0.07
+     },
+     "passes": {
+      "opaque": 2.11,
+      "lakeReflection.opaque": 0.45,
+      "water.surface": 0.28,
+      "prepass": 0.24,
+      "lakeReflection.prepass": 0.17
+     },
+     "spikes": [],
+     "vramMB": 5392.2,
+     "npcsNear": 0,
+     "lights": 1,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 81,
+    "usedMB": 9519,
+    "totalMB": 16303
+   }
+  },
+  "courtyard": {
+   "staged": 273,
+   "enterMs": 381,
+   "cutMs": 25,
+   "room": null,
+   "runs": [
+    {
+     "fps": 208.3,
+     "frameMs": 4.8,
+     "low1": 101,
+     "frame": {
+      "avg": 4.76,
+      "p10": 3.6,
+      "p50": 4.6,
+      "p99": 6.4,
+      "worst1": 9.9,
+      "max": 12.3
+     },
+     "cpu": {
+      "avg": 3.15,
+      "p10": 2.6,
+      "p50": 3,
+      "p99": 4.6,
+      "worst1": 9.17,
+      "max": 12.1
+     },
+     "gpu": {
+      "avg": 4.68,
+      "p10": 4.43,
+      "p50": 4.68,
+      "p99": 5.23,
+      "worst1": 5.36,
+      "max": 5.6
+     },
+     "gpuSum": {
+      "avg": 4.27,
+      "p10": 4.01,
+      "p50": 4.27,
+      "p99": 4.81,
+      "worst1": 4.93,
+      "max": 5.2
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.61,
+     "ren": 1.51,
+     "draws": 1794,
+     "mtris": 3.22,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 1.02,
+      "interiors": 0.16,
+      "characters-creatures": 0.13,
+      "water": 0.08,
+      "interiors-halls": 0.06,
+      "terrain-grounds": 0.05
+     },
+     "passes": {
+      "opaque": 1.55,
+      "prepass": 0.4,
+      "lakeReflection.opaque": 0.3,
+      "shadow0": 0.24,
+      "rx.ao": 0.15
+     },
+     "spikes": [],
+     "vramMB": 5394.1,
+     "npcsNear": 300,
+     "lights": 429,
+     "room": null
+    },
+    {
+     "fps": 209.2,
+     "frameMs": 4.78,
+     "low1": 155.5,
+     "frame": {
+      "avg": 4.75,
+      "p10": 3.6,
+      "p50": 4.8,
+      "p99": 6.4,
+      "worst1": 6.43,
+      "max": 6.5
+     },
+     "cpu": {
+      "avg": 3.11,
+      "p10": 2.6,
+      "p50": 3,
+      "p99": 5,
+      "worst1": 5.43,
+      "max": 6
+     },
+     "gpu": {
+      "avg": 4.71,
+      "p10": 4.42,
+      "p50": 4.72,
+      "p99": 5.17,
+      "worst1": 5.22,
+      "max": 5.3
+     },
+     "gpuSum": {
+      "avg": 4.27,
+      "p10": 3.99,
+      "p50": 4.29,
+      "p99": 4.75,
+      "worst1": 4.76,
+      "max": 4.8
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.62,
+     "ren": 1.46,
+     "draws": 1793,
+     "mtris": 3.22,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 1.07,
+      "characters-creatures": 0.13,
+      "interiors": 0.12,
+      "water": 0.08,
+      "terrain-grounds": 0.05,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.55,
+      "prepass": 0.4,
+      "lakeReflection.opaque": 0.3,
+      "shadow0": 0.25,
+      "rx.ao": 0.15
+     },
+     "spikes": [],
+     "vramMB": 5394.1,
+     "npcsNear": 292,
+     "lights": 428,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 80,
+    "usedMB": 9519,
+    "totalMB": 16303
+   }
+  },
+  "entrance_hall": {
+   "staged": 0,
+   "enterMs": 466,
+   "cutMs": 28,
+   "room": "entrance_hall",
+   "runs": [
+    {
+     "fps": 186.4,
+     "frameMs": 5.36,
+     "low1": 117.6,
+     "frame": {
+      "avg": 5.33,
+      "p10": 3.6,
+      "p50": 5.3,
+      "p99": 8.1,
+      "worst1": 8.5,
+      "max": 9.1
+     },
+     "cpu": {
+      "avg": 2.8,
+      "p10": 2.1,
+      "p50": 2.7,
+      "p99": 6.5,
+      "worst1": 6.73,
+      "max": 7.2
+     },
+     "gpu": {
+      "avg": 5.26,
+      "p10": 4.77,
+      "p50": 5.23,
+      "p99": 6.43,
+      "worst1": 6.66,
+      "max": 6.9
+     },
+     "gpuSum": {
+      "avg": 4.89,
+      "p10": 4.44,
+      "p50": 4.84,
+      "p99": 6.02,
+      "worst1": 6.27,
+      "max": 6.5
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.25,
+     "ren": 1.54,
+     "draws": 1673,
+     "mtris": 4.53,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.52,
+      "characters-creatures": 0.26,
+      "water": 0.1,
+      "interiors-enchanted": 0.1,
+      "terrain-grounds": 0.06,
+      "interiors": 0.06,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 2.29,
+      "prepass": 0.46,
+      "shadow0": 0.26,
+      "rx.ao": 0.24
+     },
+     "spikes": [],
+     "vramMB": 5378.1,
+     "npcsNear": 109,
+     "lights": 231,
+     "room": "entrance_hall"
+    },
+    {
+     "fps": 188,
+     "frameMs": 5.32,
+     "low1": 107.9,
+     "frame": {
+      "avg": 5.29,
+      "p10": 3.2,
+      "p50": 5.3,
+      "p99": 9,
+      "worst1": 9.27,
+      "max": 9.6
+     },
+     "cpu": {
+      "avg": 2.58,
+      "p10": 2.1,
+      "p50": 2.5,
+      "p99": 4.1,
+      "worst1": 5,
+      "max": 6.6
+     },
+     "gpu": {
+      "avg": 5.24,
+      "p10": 4.78,
+      "p50": 5.17,
+      "p99": 6.35,
+      "worst1": 6.38,
+      "max": 6.4
+     },
+     "gpuSum": {
+      "avg": 4.89,
+      "p10": 4.47,
+      "p50": 4.82,
+      "p99": 5.86,
+      "worst1": 5.92,
+      "max": 6
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.17,
+     "ren": 1.39,
+     "draws": 1637,
+     "mtris": 4.49,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.45,
+      "characters-creatures": 0.27,
+      "interiors-enchanted": 0.11,
+      "water": 0.1,
+      "terrain-grounds": 0.06,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 2.33,
+      "prepass": 0.46,
+      "shadow0": 0.26,
+      "rx.ao": 0.24
+     },
+     "spikes": [],
+     "vramMB": 5378.1,
+     "npcsNear": 107,
+     "lights": 230,
+     "room": "entrance_hall"
+    }
+   ],
+   "gpuState": {
+    "util": 85,
+    "usedMB": 9493,
+    "totalMB": 16303
+   }
+  },
+  "great_hall": {
+   "staged": 499,
+   "enterMs": 575,
+   "cutMs": 45,
+   "room": "great_hall",
+   "runs": [
+    {
+     "fps": 118,
+     "frameMs": 8.47,
+     "low1": 62,
+     "frame": {
+      "avg": 8.41,
+      "p10": 5.7,
+      "p50": 8.1,
+      "p99": 14.8,
+      "worst1": 16.13,
+      "max": 17.6
+     },
+     "cpu": {
+      "avg": 3.51,
+      "p10": 2.8,
+      "p50": 3.3,
+      "p99": 6,
+      "worst1": 6.23,
+      "max": 6.6
+     },
+     "gpu": {
+      "avg": 8.36,
+      "p10": 6.75,
+      "p50": 7.47,
+      "p99": 15.08,
+      "worst1": 15.98,
+      "max": 17.6
+     },
+     "gpuSum": {
+      "avg": 7.84,
+      "p10": 6.43,
+      "p50": 7.12,
+      "p99": 14.77,
+      "worst1": 15.59,
+      "max": 17.1
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 2.07,
+     "ren": 1.42,
+     "draws": 1539,
+     "mtris": 5.71,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 1.3,
+      "characters-creatures": 0.27,
+      "water": 0.16,
+      "interiors-enchanted": 0.07,
+      "terrain-grounds": 0.06,
+      "interiors-halls": 0.06
+     },
+     "passes": {
+      "opaque": 3.75,
+      "prepass": 0.62,
+      "water": 0.4,
+      "rx.ao": 0.24,
+      "rx.clouds": 0.2
+     },
+     "spikes": [],
+     "vramMB": 5378.1,
+     "npcsNear": 360,
+     "lights": 454,
+     "room": "great_hall"
+    },
+    {
+     "fps": 128.4,
+     "frameMs": 7.79,
+     "low1": 69.9,
+     "frame": {
+      "avg": 7.75,
+      "p10": 5.3,
+      "p50": 7.7,
+      "p99": 13.6,
+      "worst1": 14.3,
+      "max": 15
+     },
+     "cpu": {
+      "avg": 3.38,
+      "p10": 2.6,
+      "p50": 3.1,
+      "p99": 6.2,
+      "worst1": 7.5,
+      "max": 9.9
+     },
+     "gpu": {
+      "avg": 7.69,
+      "p10": 6.63,
+      "p50": 7.17,
+      "p99": 13.7,
+      "worst1": 13.78,
+      "max": 13.9
+     },
+     "gpuSum": {
+      "avg": 7.31,
+      "p10": 6.35,
+      "p50": 6.82,
+      "p99": 13.09,
+      "worst1": 13.33,
+      "max": 13.6
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 2.01,
+     "ren": 1.34,
+     "draws": 1545,
+     "mtris": 5.71,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 1.24,
+      "characters-creatures": 0.29,
+      "water": 0.15,
+      "interiors-enchanted": 0.08,
+      "terrain-grounds": 0.06,
+      "interiors-halls": 0.06
+     },
+     "passes": {
+      "opaque": 3.72,
+      "prepass": 0.62,
+      "water": 0.4,
+      "rx.ao": 0.24,
+      "rx.clouds": 0.19
+     },
+     "spikes": [],
+     "vramMB": 5378.1,
+     "npcsNear": 360,
+     "lights": 453,
+     "room": "great_hall"
+    }
+   ],
+   "gpuState": {
+    "util": 78,
+    "usedMB": 10183,
+    "totalMB": 16303
+   }
+  },
+  "corridors": {
+   "staged": 130,
+   "enterMs": 373,
+   "cutMs": 21,
+   "room": "keep.1.vestibule",
+   "runs": [
+    {
+     "fps": 220.1,
+     "frameMs": 4.54,
+     "low1": 119.5,
+     "frame": {
+      "avg": 4.52,
+      "p10": 3.2,
+      "p50": 4.6,
+      "p99": 8.1,
+      "worst1": 8.37,
+      "max": 8.7
+     },
+     "cpu": {
+      "avg": 2.89,
+      "p10": 2.2,
+      "p50": 2.7,
+      "p99": 7.8,
+      "worst1": 8.1,
+      "max": 8.5
+     },
+     "gpu": {
+      "avg": 4.38,
+      "p10": 3.91,
+      "p50": 4.34,
+      "p99": 5.31,
+      "worst1": 5.34,
+      "max": 5.4
+     },
+     "gpuSum": {
+      "avg": 4.03,
+      "p10": 3.55,
+      "p50": 4,
+      "p99": 4.95,
+      "worst1": 4.98,
+      "max": 5
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.5,
+     "ren": 1.38,
+     "draws": 1525,
+     "mtris": 4.56,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.72,
+      "interiors-enchanted": 0.24,
+      "characters-creatures": 0.18,
+      "interiors": 0.1,
+      "water": 0.09,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.62,
+      "prepass": 0.48,
+      "rx.ao": 0.25,
+      "shadow0": 0.23
+     },
+     "spikes": [],
+     "vramMB": 5379.8,
+     "npcsNear": 360,
+     "lights": 352,
+     "room": "keep.1.corr_w"
+    },
+    {
+     "fps": 218,
+     "frameMs": 4.59,
+     "low1": 102,
+     "frame": {
+      "avg": 4.56,
+      "p10": 3.3,
+      "p50": 4.5,
+      "p99": 8.5,
+      "worst1": 9.8,
+      "max": 10.8
+     },
+     "cpu": {
+      "avg": 2.8,
+      "p10": 2.2,
+      "p50": 2.7,
+      "p99": 5.1,
+      "worst1": 7.57,
+      "max": 10.1
+     },
+     "gpu": {
+      "avg": 4.41,
+      "p10": 3.96,
+      "p50": 4.39,
+      "p99": 5.42,
+      "worst1": 5.54,
+      "max": 5.7
+     },
+     "gpuSum": {
+      "avg": 4.05,
+      "p10": 3.62,
+      "p50": 4.04,
+      "p99": 5.01,
+      "worst1": 5.14,
+      "max": 5.4
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.47,
+     "ren": 1.31,
+     "draws": 1524,
+     "mtris": 4.58,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.69,
+      "interiors-enchanted": 0.21,
+      "characters-creatures": 0.21,
+      "water": 0.09,
+      "interiors": 0.08,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.62,
+      "prepass": 0.51,
+      "rx.ao": 0.25,
+      "shadow0": 0.23
+     },
+     "spikes": [],
+     "vramMB": 5380.6,
+     "npcsNear": 360,
+     "lights": 353,
+     "room": "keep.1.corr_w"
+    }
+   ],
+   "gpuState": {
+    "util": 78,
+    "usedMB": 9513,
+    "totalMB": 16303
+   }
+  },
+  "stairwell": {
+   "staged": 320,
+   "enterMs": 421,
+   "cutMs": 24,
+   "room": "stair_well",
+   "runs": [
+    {
+     "fps": 188.5,
+     "frameMs": 5.31,
+     "low1": 55.2,
+     "frame": {
+      "avg": 5.28,
+      "p10": 3.2,
+      "p50": 4.5,
+      "p99": 15.9,
+      "worst1": 18.13,
+      "max": 19.6
+     },
+     "cpu": {
+      "avg": 3.7,
+      "p10": 2.2,
+      "p50": 2.7,
+      "p99": 15.4,
+      "worst1": 16.7,
+      "max": 18.9
+     },
+     "gpu": {
+      "avg": 4.42,
+      "p10": 3.99,
+      "p50": 4.36,
+      "p99": 5.21,
+      "worst1": 5.32,
+      "max": 5.4
+     },
+     "gpuSum": {
+      "avg": 4.09,
+      "p10": 3.65,
+      "p50": 4.05,
+      "p99": 4.92,
+      "worst1": 4.99,
+      "max": 5
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 2.22,
+     "ren": 1.47,
+     "draws": 1309,
+     "mtris": 4.31,
+     "newPipes": 2,
+     "frames": 300,
+     "mods": {
+      "interiors": 0.87,
+      "characters": 0.57,
+      "interiors-enchanted": 0.28,
+      "characters-creatures": 0.24,
+      "water": 0.08,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.72,
+      "prepass": 0.44,
+      "shadow0": 0.26,
+      "rx.ao": 0.23,
+      "localShadow": 0.17
+     },
+     "spikes": [],
+     "vramMB": 5470.6,
+     "npcsNear": 360,
+     "lights": 432,
+     "room": "stair_well"
+    },
+    {
+     "fps": 216,
+     "frameMs": 4.63,
+     "low1": 103.4,
+     "frame": {
+      "avg": 4.6,
+      "p10": 3.3,
+      "p50": 4.5,
+      "p99": 8,
+      "worst1": 9.67,
+      "max": 12.9
+     },
+     "cpu": {
+      "avg": 2.87,
+      "p10": 2.2,
+      "p50": 2.7,
+      "p99": 6.1,
+      "worst1": 8.4,
+      "max": 12.9
+     },
+     "gpu": {
+      "avg": 4.46,
+      "p10": 4.01,
+      "p50": 4.37,
+      "p99": 5.45,
+      "worst1": 5.52,
+      "max": 5.6
+     },
+     "gpuSum": {
+      "avg": 4.14,
+      "p10": 3.74,
+      "p50": 4.07,
+      "p99": 5.12,
+      "worst1": 5.21,
+      "max": 5.3
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.5,
+     "ren": 1.35,
+     "draws": 1309,
+     "mtris": 4.33,
+     "newPipes": 1,
+     "frames": 300,
+     "mods": {
+      "characters": 0.62,
+      "interiors-enchanted": 0.28,
+      "characters-creatures": 0.23,
+      "interiors": 0.12,
+      "water": 0.07,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.73,
+      "prepass": 0.45,
+      "shadow0": 0.26,
+      "rx.ao": 0.24,
+      "localShadow": 0.17
+     },
+     "spikes": [],
+     "vramMB": 5470.6,
+     "npcsNear": 360,
+     "lights": 425,
+     "room": "stair_well"
+    }
+   ],
+   "gpuState": {
+    "util": 56,
+    "usedMB": 9567,
+    "totalMB": 16303
+   }
+  },
+  "forest": {
+   "staged": 0,
+   "enterMs": 531,
+   "cutMs": 41,
+   "room": null,
+   "runs": [
+    {
+     "fps": 190.7,
+     "frameMs": 5.24,
+     "low1": 125.5,
+     "frame": {
+      "avg": 5.21,
+      "p10": 3.2,
+      "p50": 5.6,
+      "p99": 7.9,
+      "worst1": 7.97,
+      "max": 8.1
+     },
+     "cpu": {
+      "avg": 1.66,
+      "p10": 1.3,
+      "p50": 1.6,
+      "p99": 3.4,
+      "worst1": 3.67,
+      "max": 4.1
+     },
+     "gpu": {
+      "avg": 5.18,
+      "p10": 4.75,
+      "p50": 5.18,
+      "p99": 5.87,
+      "worst1": 5.91,
+      "max": 6
+     },
+     "gpuSum": {
+      "avg": 4.77,
+      "p10": 4.36,
+      "p50": 4.77,
+      "p99": 5.52,
+      "worst1": 5.54,
+      "max": 5.6
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.63,
+     "ren": 1.02,
+     "draws": 817,
+     "mtris": 1.28,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.17,
+      "characters-creatures": 0.14,
+      "terrain-grounds": 0.07,
+      "water": 0.07
+     },
+     "passes": {
+      "opaque": 1.56,
+      "shadow0": 0.67,
+      "prepass": 0.5,
+      "shadow1": 0.3,
+      "lakeReflection.opaque": 0.23,
+      "rx.ao": 0.16
+     },
+     "spikes": [],
+     "vramMB": 5470.6,
+     "npcsNear": 0,
+     "lights": 6,
+     "room": null
+    },
+    {
+     "fps": 191.2,
+     "frameMs": 5.23,
+     "low1": 104.9,
+     "frame": {
+      "avg": 5.2,
+      "p10": 3.1,
+      "p50": 5.6,
+      "p99": 8.4,
+      "worst1": 9.53,
+      "max": 11.4
+     },
+     "cpu": {
+      "avg": 1.75,
+      "p10": 1.3,
+      "p50": 1.6,
+      "p99": 5.3,
+      "worst1": 5.47,
+      "max": 5.6
+     },
+     "gpu": {
+      "avg": 5.16,
+      "p10": 4.74,
+      "p50": 5.17,
+      "p99": 5.96,
+      "worst1": 6.05,
+      "max": 6.2
+     },
+     "gpuSum": {
+      "avg": 4.74,
+      "p10": 4.34,
+      "p50": 4.75,
+      "p99": 5.58,
+      "worst1": 5.66,
+      "max": 5.8
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.68,
+     "ren": 1.06,
+     "draws": 816,
+     "mtris": 1.28,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.19,
+      "characters-creatures": 0.16,
+      "water": 0.08,
+      "terrain-grounds": 0.07
+     },
+     "passes": {
+      "opaque": 1.54,
+      "shadow0": 0.67,
+      "prepass": 0.5,
+      "shadow1": 0.3,
+      "lakeReflection.opaque": 0.23,
+      "rx.ao": 0.16
+     },
+     "spikes": [],
+     "vramMB": 5447.9,
+     "npcsNear": 0,
+     "lights": 6,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 86,
+    "usedMB": 9619,
+    "totalMB": 16303
+   }
+  },
+  "storm": {
+   "staged": 0,
+   "enterMs": 404,
+   "cutMs": 31,
+   "room": null,
+   "runs": [
+    {
+     "fps": 169.3,
+     "frameMs": 5.91,
+     "low1": 88.3,
+     "frame": {
+      "avg": 5.87,
+      "p10": 3.3,
+      "p50": 5.5,
+      "p99": 11.1,
+      "worst1": 11.33,
+      "max": 11.8
+     },
+     "cpu": {
+      "avg": 2.16,
+      "p10": 1.5,
+      "p50": 2,
+      "p99": 5.2,
+      "worst1": 5.6,
+      "max": 5.9
+     },
+     "gpu": {
+      "avg": 5.8,
+      "p10": 4.56,
+      "p50": 5,
+      "p99": 9.73,
+      "worst1": 10.15,
+      "max": 10.7
+     },
+     "gpuSum": {
+      "avg": 5.15,
+      "p10": 4.04,
+      "p50": 4.48,
+      "p99": 9.07,
+      "worst1": 9.36,
+      "max": 9.6
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.71,
+     "ren": 1.42,
+     "draws": 1402,
+     "mtris": 1.57,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.15,
+      "characters-creatures": 0.12,
+      "interiors": 0.09,
+      "water": 0.07,
+      "terrain-grounds": 0.06,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.47,
+      "rx.clouds": 0.39,
+      "lakeReflection.opaque": 0.37,
+      "water.surface": 0.24,
+      "prepass": 0.22,
+      "lakeReflection.prepass": 0.18
+     },
+     "spikes": [],
+     "vramMB": 5451.4,
+     "npcsNear": 0,
+     "lights": 3,
+     "room": null
+    },
+    {
+     "fps": 198.9,
+     "frameMs": 5.03,
+     "low1": 94.6,
+     "frame": {
+      "avg": 5,
+      "p10": 2.9,
+      "p50": 4.7,
+      "p99": 10.1,
+      "worst1": 10.57,
+      "max": 11.5
+     },
+     "cpu": {
+      "avg": 1.85,
+      "p10": 1.4,
+      "p50": 1.7,
+      "p99": 3.2,
+      "worst1": 3.8,
+      "max": 4.3
+     },
+     "gpu": {
+      "avg": 4.95,
+      "p10": 4.49,
+      "p50": 4.77,
+      "p99": 9.86,
+      "worst1": 10.03,
+      "max": 10.1
+     },
+     "gpuSum": {
+      "avg": 4.48,
+      "p10": 4.04,
+      "p50": 4.33,
+      "p99": 8.32,
+      "worst1": 8.81,
+      "max": 9.7
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.58,
+     "ren": 1.25,
+     "draws": 1403,
+     "mtris": 1.58,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.11,
+      "characters-creatures": 0.1,
+      "water": 0.07,
+      "terrain-grounds": 0.06,
+      "interiors": 0.06
+     },
+     "passes": {
+      "opaque": 1.48,
+      "rx.clouds": 0.39,
+      "lakeReflection.opaque": 0.37,
+      "water.surface": 0.24,
+      "prepass": 0.22,
+      "lakeReflection.prepass": 0.18
+     },
+     "spikes": [],
+     "vramMB": 5451.4,
+     "npcsNear": 0,
+     "lights": 3,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 79,
+    "usedMB": 10130,
+    "totalMB": 16303
+   }
+  },
+  "blizzard": {
+   "staged": 0,
+   "enterMs": 370,
+   "cutMs": 28,
+   "room": null,
+   "runs": [
+    {
+     "fps": 207.2,
+     "frameMs": 4.83,
+     "low1": 122,
+     "frame": {
+      "avg": 4.79,
+      "p10": 2.6,
+      "p50": 4.7,
+      "p99": 8,
+      "worst1": 8.2,
+      "max": 8.6
+     },
+     "cpu": {
+      "avg": 1.91,
+      "p10": 1.5,
+      "p50": 1.8,
+      "p99": 3.5,
+      "worst1": 3.83,
+      "max": 4.1
+     },
+     "gpu": {
+      "avg": 4.76,
+      "p10": 4.5,
+      "p50": 4.75,
+      "p99": 5.27,
+      "worst1": 5.32,
+      "max": 5.4
+     },
+     "gpuSum": {
+      "avg": 4.44,
+      "p10": 4.15,
+      "p50": 4.44,
+      "p99": 4.97,
+      "worst1": 5.02,
+      "max": 5.1
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.66,
+     "ren": 1.23,
+     "draws": 1622,
+     "mtris": 3.45,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.2,
+      "characters-creatures": 0.12,
+      "water": 0.06,
+      "terrain-grounds": 0.05,
+      "interiors": 0.05
+     },
+     "passes": {
+      "opaque": 1.74,
+      "transparent": 0.47,
+      "prepass": 0.35,
+      "lakeReflection.opaque": 0.27,
+      "lakeReflection.prepass": 0.15
+     },
+     "spikes": [],
+     "vramMB": 5451.4,
+     "npcsNear": 0,
+     "lights": 413,
+     "room": null
+    },
+    {
+     "fps": 207.3,
+     "frameMs": 4.82,
+     "low1": 121.5,
+     "frame": {
+      "avg": 4.79,
+      "p10": 3.3,
+      "p50": 4.8,
+      "p99": 8,
+      "worst1": 8.23,
+      "max": 8.7
+     },
+     "cpu": {
+      "avg": 2.24,
+      "p10": 1.6,
+      "p50": 2.2,
+      "p99": 4.1,
+      "worst1": 4.73,
+      "max": 5.8
+     },
+     "gpu": {
+      "avg": 4.74,
+      "p10": 4.49,
+      "p50": 4.73,
+      "p99": 5.3,
+      "worst1": 5.48,
+      "max": 5.8
+     },
+     "gpuSum": {
+      "avg": 4.42,
+      "p10": 4.17,
+      "p50": 4.41,
+      "p99": 4.98,
+      "worst1": 5.1,
+      "max": 5.3
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.84,
+     "ren": 1.38,
+     "draws": 1622,
+     "mtris": 3.51,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.25,
+      "characters-creatures": 0.13,
+      "water": 0.09,
+      "interiors": 0.08,
+      "terrain-grounds": 0.06,
+      "castle": 0.05,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.77,
+      "transparent": 0.43,
+      "prepass": 0.35,
+      "lakeReflection.opaque": 0.27,
+      "lakeReflection.prepass": 0.15
+     },
+     "spikes": [],
+     "vramMB": 5451.4,
+     "npcsNear": 0,
+     "lights": 413,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 43,
+    "usedMB": 9627,
+    "totalMB": 16303
+   }
+  },
+  "winter": {
+   "staged": 0,
+   "enterMs": 422,
+   "cutMs": 43,
+   "room": null,
+   "runs": [
+    {
+     "fps": 194,
+     "frameMs": 5.16,
+     "low1": 91.2,
+     "frame": {
+      "avg": 5.12,
+      "p10": 3.5,
+      "p50": 4.8,
+      "p99": 9.9,
+      "worst1": 10.97,
+      "max": 12.1
+     },
+     "cpu": {
+      "avg": 2.86,
+      "p10": 2.1,
+      "p50": 2.7,
+      "p99": 6.2,
+      "worst1": 8.37,
+      "max": 11.8
+     },
+     "gpu": {
+      "avg": 4.95,
+      "p10": 4.36,
+      "p50": 4.67,
+      "p99": 9.07,
+      "worst1": 9.5,
+      "max": 10.3
+     },
+     "gpuSum": {
+      "avg": 4.45,
+      "p10": 3.91,
+      "p50": 4.22,
+      "p99": 8.75,
+      "worst1": 9.18,
+      "max": 9.9
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 1.17,
+     "ren": 1.68,
+     "draws": 2212,
+     "mtris": 3.62,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.52,
+      "characters-creatures": 0.19,
+      "water": 0.09,
+      "terrain-grounds": 0.08,
+      "interiors": 0.07,
+      "interiors-halls": 0.07
+     },
+     "passes": {
+      "opaque": 1.57,
+      "prepass": 0.37,
+      "lakeReflection.opaque": 0.33
+     },
+     "spikes": [],
+     "vramMB": 5465.1,
+     "npcsNear": 6,
+     "lights": 180,
+     "room": null
+    },
+    {
+     "fps": 195.2,
+     "frameMs": 5.12,
+     "low1": 85.5,
+     "frame": {
+      "avg": 5.09,
+      "p10": 3.2,
+      "p50": 5,
+      "p99": 11.1,
+      "worst1": 11.7,
+      "max": 12.3
+     },
+     "cpu": {
+      "avg": 2.45,
+      "p10": 1.9,
+      "p50": 2.3,
+      "p99": 4,
+      "worst1": 4.9,
+      "max": 6.6
+     },
+     "gpu": {
+      "avg": 5.03,
+      "p10": 4.37,
+      "p50": 4.66,
+      "p99": 9.6,
+      "worst1": 9.87,
+      "max": 10.2
+     },
+     "gpuSum": {
+      "avg": 4.53,
+      "p10": 3.92,
+      "p50": 4.21,
+      "p99": 8.99,
+      "worst1": 9.35,
+      "max": 9.8
+     },
+     "hitches": 0,
+     "over50": 0,
+     "cpuOver25": 0,
+     "sim": 0.96,
+     "ren": 1.48,
+     "draws": 2213,
+     "mtris": 3.61,
+     "newPipes": 0,
+     "frames": 300,
+     "mods": {
+      "characters": 0.4,
+      "characters-creatures": 0.17,
+      "water": 0.08,
+      "terrain-grounds": 0.07,
+      "interiors": 0.05,
+      "interiors-halls": 0.05
+     },
+     "passes": {
+      "opaque": 1.59,
+      "prepass": 0.37,
+      "lakeReflection.opaque": 0.33
+     },
+     "spikes": [],
+     "vramMB": 5465.1,
+     "npcsNear": 7,
+     "lights": 180,
+     "room": null
+    }
+   ],
+   "gpuState": {
+    "util": 81,
+    "usedMB": 9706,
+    "totalMB": 16303
+   }
+  }
+ },
+ "load": {
+  "phases": {
+   "script": 30,
+   "engine": 1376,
+   "world": 1608,
+   "modules": 35659,
+   "ready-event": 40538,
+   "ready": 40870
+  },
+  "importMs": 157,
+  "boot": {
+   "phases": {
+    "script": 31,
+    "engine": 1345,
+    "world": 233,
+    "modules": 34050,
+    "pipelines": 4879,
+    "firstFrame": 324
+   },
+   "importMs": 156,
+   "startMs": 985,
+   "compiledEarly": 119,
+   "totalMs": 40861,
+   "pipelines": 158
+  },
+  "modules": [
+   {
+    "id": "rendering",
+    "state": "running",
+    "initMs": 2476,
+    "startMs": 10,
+    "cpuMs": 0.008,
+    "peakMs": 0.1
+   },
+   {
+    "id": "terrain",
+    "state": "running",
+    "initMs": 3233,
+    "startMs": 196,
+    "cpuMs": 0.024,
+    "peakMs": 0.5
+   },
+   {
+    "id": "terrain-grounds",
+    "state": "running",
+    "initMs": 3376,
+    "startMs": 0,
+    "cpuMs": 0.069,
+    "peakMs": 0.3
+   },
+   {
+    "id": "castle",
+    "state": "running",
+    "initMs": 7918,
+    "startMs": 3,
+    "cpuMs": 0.042,
+    "peakMs": 1
+   },
+   {
+    "id": "water-physics",
+    "state": "running",
+    "initMs": 0,
+    "startMs": 0,
+    "cpuMs": 0.005,
+    "peakMs": 0.2
+   },
+   {
+    "id": "water",
+    "state": "running",
+    "initMs": 2758,
+    "startMs": 25,
+    "cpuMs": 0.176,
+    "peakMs": 1
+   },
+   {
+    "id": "interiors-enchanted",
+    "state": "running",
+    "initMs": 3240,
+    "startMs": 122,
+    "cpuMs": 0.096,
+    "peakMs": 2.9
+   },
+   {
+    "id": "interiors",
+    "state": "running",
+    "initMs": 4057,
+    "startMs": 24,
+    "cpuMs": 0.732,
+    "peakMs": 10.1
+   },
+   {
+    "id": "interiors-halls",
+    "state": "running",
+    "initMs": 3058,
+    "startMs": 2,
+    "cpuMs": 0.116,
+    "peakMs": 2
+   },
+   {
+    "id": "characters",
+    "state": "running",
+    "initMs": 640,
+    "startMs": 488,
+    "cpuMs": 0.566,
+    "peakMs": 7.4
+   },
+   {
+    "id": "characters-creatures",
+    "state": "running",
+    "initMs": 1619,
+    "startMs": 47,
+    "cpuMs": 0.251,
+    "peakMs": 3
+   },
+   {
+    "id": "water-magic",
+    "state": "running",
+    "initMs": 137,
+    "startMs": 69,
+    "cpuMs": 0.073,
+    "peakMs": 0.7
+   },
+   {
+    "id": "gameplay-audio",
+    "state": "running",
+    "initMs": 1,
+    "startMs": 0,
+    "cpuMs": 0,
+    "peakMs": 0
+   },
+   {
+    "id": "gameplay",
+    "state": "running",
+    "initMs": 76,
+    "startMs": 0,
+    "cpuMs": 0.05,
+    "peakMs": 0.9
+   },
+   {
+    "id": "gameplay-cinema",
+    "state": "running",
+    "initMs": 33,
+    "startMs": 0,
+    "cpuMs": 0,
+    "peakMs": 0
+   },
+   {
+    "id": "gameplay-letter",
+    "state": "running",
+    "initMs": 0,
+    "startMs": 0,
+    "cpuMs": 0.002,
+    "peakMs": 0.1
+   }
+  ],
+  "pipes": {
+   "engine": {
+    "n": 64,
+    "sync": 0,
+    "ms": 79407
+   },
+   "rendering": {
+    "n": 55,
+    "sync": 0,
+    "ms": 28978
+   },
+   "terrain": {
+    "n": 25,
+    "sync": 0,
+    "ms": 14222
+   },
+   "terrain-grounds": {
+    "n": 20,
+    "sync": 0,
+    "ms": 32770
+   },
+   "castle": {
+    "n": 25,
+    "sync": 0,
+    "ms": 27877
+   },
+   "water": {
+    "n": 43,
+    "sync": 0,
+    "ms": 37076
+   },
+   "interiors-enchanted": {
+    "n": 18,
+    "sync": 0,
+    "ms": 27789
+   },
+   "interiors": {
+    "n": 39,
+    "sync": 0,
+    "ms": 45532
+   },
+   "interiors-halls": {
+    "n": 32,
+    "sync": 0,
+    "ms": 26311
+   },
+   "characters": {
+    "n": 9,
+    "sync": 0,
+    "ms": 7508
+   },
+   "characters-creatures": {
+    "n": 18,
+    "sync": 0,
+    "ms": 19206
+   },
+   "water-magic": {
+    "n": 2,
+    "sync": 0,
+    "ms": 1104
+   },
+   "gameplay": {
+    "n": 1,
+    "sync": 0,
+    "ms": 26
+   },
+   "gameplay-cinema": {
+    "n": 3,
+    "sync": 0,
+    "ms": 4576
+   }
+  },
+  "vramMB": 4811.7,
+  "vramByOwner": {
+   "engine": 281.6,
+   "rendering": 261.5,
+   "terrain": 612,
+   "terrain-grounds": 482.2,
+   "castle": 875.6,
+   "water": 156.7,
+   "interiors-enchanted": 651.9,
+   "interiors": 592.6,
+   "interiors-halls": 684,
+   "characters": 83.6,
+   "characters-creatures": 113.8,
+   "water-magic": 10.7,
+   "gameplay": 1.7,
+   "gameplay-cinema": 4
+  },
+  "rawMB": 5049,
+  "rawByOwner": {
+   "interiors-halls": 919.3,
+   "interiors": 911.9,
+   "castle": 870.5,
+   "terrain": 584.6,
+   "terrain-grounds": 481.2,
+   "engine": 398.8,
+   "interiors-enchanted": 331.8,
+   "water": 153.6,
+   "rendering": 119.4,
+   "characters-creatures": 119.4,
+   "characters": 81.9,
+   "water-magic": 71.4,
+   "gameplay-cinema": 4,
+   "gameplay": 1.7
+  },
+  "top": [
+   "interiors/ench.portraits:319.9",
+   "interiors/interiors.texA:192.0",
+   "interiors/interiors.texB:192.0",
+   "interiors-halls/halls.art:186.6",
+   "interiors-halls/halls.texA:170.6",
+   "interiors-halls/halls.texB:170.6",
+   "terrain-grounds/grounds.texA:128.0",
+   "terrain-grounds/grounds.texB:128.0",
+   "interiors-enchanted/ench.albedo:128.0",
+   "interiors-enchanted/ench.normal:128.0",
+   "interiors/minor.art:106.6",
+   "terrain/land.matA:74.6",
+   "terrain/land.matB:74.6",
+   "terrain/land.leaves:73.3",
+   "engine/shadowMap:64.0",
+   "terrain-grounds/grounds.atlas:64.0",
+   "castle/castle.surfA:64.0",
+   "castle/castle.surfB:64.0",
+   "water-magic/instances:60.8",
+   "castle/castle.art:58.7",
+   "interiors-halls/halls.gry.art:53.3",
+   "characters-creatures/creatures.detail:48.0",
+   "terrain/land.impA:45.3",
+   "terrain/land.impB:45.3",
+   "terrain/land.impBare:45.3",
+   "castle/castle.life.ivyA:42.7",
+   "castle/castle.life.ivyB:42.7",
+   "characters/npcs_tex:42.7",
+   "engine/visible:42.3",
+   "characters/npcs_data:38.5",
+   "rendering/galaxy:32.0",
+   "interiors-halls/halls.great_hall.furn.vb:26.3",
+   "terrain/land.fields:24.0",
+   "terrain/land.heights:24.0",
+   "water/water.dome:24.0",
+   "water/water.baked:21.3",
+   "interiors-enchanted/ench.tapestry:21.3",
+   "interiors/civic.art:21.3",
+   "interiors-halls/halls.hallart:21.3",
+   "interiors-halls/halls.rav.art:21.3",
+   "interiors-halls/halls.huf.art:21.3",
+   "castle/castle.stair_tower.vb:20.2",
+   "castle/castle.ravenclaw_tower.vb:19.2",
+   "interiors-halls/halls.great_hall.shell.vb:17.6",
+   "castle/castle.great_hall.vb:16.5",
+   "engine/shelterMap:16.0",
+   "rendering/fpAcc:16.0",
+   "terrain/land.paths:16.0",
+   "interiors-enchanted/ench.sky:16.0",
+   "characters-creatures/creatures.verts:16.0",
+   "castle/castle.detail:16.0",
+   "engine/main.hdr:15.8",
+   "engine/main.hdrCopy:15.8",
+   "engine/main.normal:15.8",
+   "engine/postA:15.8",
+   "engine/postB:15.8",
+   "engine/taaH0:15.8",
+   "engine/taaH1:15.8",
+   "engine/taaOut:15.8",
+   "castle/castle.keep.vb:14.0"
+  ],
+  "byLabel": {
+   "interiors/ench#portraits": 319.9,
+   "interiors/interiors#texA": 192,
+   "interiors/interiors#texB": 192,
+   "interiors-halls/halls#art": 186.6,
+   "interiors-halls/halls#texA": 170.6,
+   "interiors-halls/halls#texB": 170.6,
+   "terrain-grounds/grounds#texA": 128,
+   "terrain-grounds/grounds#texB": 128,
+   "interiors-enchanted/ench#albedo": 128,
+   "interiors-enchanted/ench#normal": 128,
+   "interiors/minor#art": 106.6,
+   "terrain/land#matA": 74.6,
+   "terrain/land#matB": 74.6,
+   "terrain/land#leaves": 73.3,
+   "engine/shadowMap": 64,
+   "terrain-grounds/grounds#atlas": 64,
+   "castle/castle#surfA": 64,
+   "castle/castle#surfB": 64,
+   "water-magic/instances": 60.8,
+   "castle/castle#art": 58.7,
+   "interiors-halls/halls#gry#art": 53.3,
+   "characters-creatures/creatures#detail": 48,
+   "interiors/well#det#vb": 45.8,
+   "terrain/land#impA": 45.3,
+   "terrain/land#impB": 45.3,
+   "terrain/land#impBare": 45.3,
+   "castle/castle#life#ivyA": 42.7,
+   "castle/castle#life#ivyB": 42.7,
+   "characters/npcs#tex": 42.7,
+   "engine/visible": 42.3,
+   "characters/npcs#data": 38.5,
+   "terrain-grounds/grounds#misc#,#vb": 38.4,
+   "rendering/galaxy": 32,
+   "engine/taaH#": 31.6,
+   "castle/castle#stair#tower#vb": 26.5,
+   "interiors-halls/halls#great#hall#furn#vb": 26.3,
+   "castle/castle#ravenclaw#tower#vb": 25,
+   "terrain/cliff#castle#vb": 24.3,
+   "terrain/land#heights": 24,
+   "terrain/land#fields": 24,
+   "water/water#dome": 24,
+   "terrain/cliff#headland#vb": 21.4,
+   "castle/castle#great#hall#vb": 21.4,
+   "water/water#baked": 21.3,
+   "interiors-enchanted/ench#tapestry": 21.3,
+   "interiors/civic#art": 21.3,
+   "interiors-halls/halls#hallart": 21.3,
+   "interiors-halls/halls#rav#art": 21.3,
+   "interiors-halls/halls#huf#art": 21.3,
+   "castle/castle#east#range#vb": 19.7,
+   "castle/castle#keep#vb": 19.2,
+   "terrain-grounds/grounds#stand#vb": 18,
+   "interiors-halls/halls#great#hall#shell#vb": 17.6,
+   "castle/castle#astronomy#tower#vb": 17.2,
+   "engine/shelterMap": 16,
+   "rendering/fpAcc": 16,
+   "terrain/land#paths": 16,
+   "castle/castle#detail": 16,
+   "castle/castle#library#wing#vb": 16,
+   "interiors-enchanted/ench#sky": 16,
+   "characters-creatures/creatures#verts": 16,
+   "engine/main#hdr": 15.8,
+   "engine/main#hdrCopy": 15.8,
+   "engine/main#normal": 15.8,
+   "engine/postA": 15.8,
+   "engine/postB": 15.8,
+   "engine/ldr": 15.8,
+   "engine/taaOut": 15.8,
+   "water/water#village#vb": 14.8,
+   "terrain-grounds/grounds#house#vb": 14.5
+  },
+  "heapMB": 1706,
+  "instances": 443165,
+  "batches": 1900,
+  "pipelines": 354,
+  "custom": {
+   "extraParticles_rendering": 0,
+   "renderCpuMs": 0.21,
+   "trees": 162362,
+   "extraParticles_terrain": 505,
+   "extraParticles_grounds": 2621,
+   "groundsBuildings": 226,
+   "extraParticles_castle": 2596,
+   "castle_reliefBlocks": 0,
+   "buildings": 53,
+   "spires": 265,
+   "castle_spires": 265,
+   "castle_pinnacles": 757,
+   "castle_chimneys": 201,
+   "castle_turrets": 206,
+   "castle_windows": 1628,
+   "castle_extraLights": 1078,
+   "castle_statues": 70,
+   "castle_gargoyles": 85,
+   "physicsBodies": 99,
+   "physicsAwake": 0,
+   "extraParticles_water": 0,
+   "boats": 12,
+   "armour": 67,
+   "extraParticles_enchanted": 0,
+   "portraits": 655,
+   "extraParticles_interiors": 151,
+   "interiors_cells": "0/0",
+   "interiors_lights": 0,
+   "extraParticles_halls": 0,
+   "hallsRooms": 0,
+   "npcs": 1040,
+   "extraParticles_creatures": 0,
+   "animals": 1097,
+   "extraParticles_magic": 0,
+   "magicEffects": 0,
+   "cinematic": "-",
+   "extraParticles_letter": 0,
+   "npcsNear": 0,
+   "npcsWalking": 700
+  },
+  "wallMs": 40930
+ },
+ "gpuLoaded": {
+  "util": 15,
+  "usedMB": 9053,
+  "totalMB": 16303
+ },
+ "presets": {
+  "aerial": {
+   "low@1080": {
+    "fps": 215.3,
+    "low1": 126.6,
+    "cpu": 1.8,
+    "gpu": 4.56,
+    "gpuSum": 4.22,
+    "vramMB": 4970.6,
+    "mtris": 1.36,
+    "draws": 1442
+   },
+   "medium@1080": {
+    "fps": 202.2,
+    "low1": 113.6,
+    "cpu": 1.8,
+    "gpu": 4.87,
+    "gpuSum": 4.46,
+    "vramMB": 5047.9,
+    "mtris": 1.35,
+    "draws": 1449
+   },
+   "high@1080": {
+    "fps": 193.9,
+    "low1": 107.5,
+    "cpu": 1.7,
+    "gpu": 5.06,
+    "gpuSum": 4.65,
+    "vramMB": 5330,
+    "mtris": 1.35,
+    "draws": 1527
+   },
+   "ultra@1080": {
+    "fps": 173.4,
+    "low1": 102,
+    "cpu": 1.7,
+    "gpu": 5.66,
+    "gpuSum": 5.23,
+    "vramMB": 5579.3,
+    "mtris": 1.35,
+    "draws": 1517
+   },
+   "high@1440": {
+    "fps": 136.7,
+    "low1": 99,
+    "cpu": 1.8,
+    "gpu": 7.2,
+    "gpuSum": 6.72,
+    "vramMB": 5519.6,
+    "mtris": 1.37,
+    "draws": 1522
+   }
+  },
+  "courtyard": {
+   "low@1080": {
+    "fps": 249.5,
+    "low1": 153.8,
+    "cpu": 2.7,
+    "gpu": 3.84,
+    "gpuSum": 3.41,
+    "vramMB": 5027.9,
+    "mtris": 3.07,
+    "draws": 1606
+   },
+   "medium@1080": {
+    "fps": 220.8,
+    "low1": 144.9,
+    "cpu": 2.9,
+    "gpu": 4.34,
+    "gpuSum": 3.93,
+    "vramMB": 5105.2,
+    "mtris": 3.17,
+    "draws": 1712
+   },
+   "high@1080": {
+    "fps": 207.8,
+    "low1": 161.3,
+    "cpu": 3,
+    "gpu": 4.73,
+    "gpuSum": 4.25,
+    "vramMB": 5387.3,
+    "mtris": 3.22,
+    "draws": 1800
+   },
+   "ultra@1080": {
+    "fps": 164.6,
+    "low1": 107.5,
+    "cpu": 3.1,
+    "gpu": 5.94,
+    "gpuSum": 5.45,
+    "vramMB": 5636.7,
+    "mtris": 3.43,
+    "draws": 1856
+   },
+   "high@1440": {
+    "fps": 163.3,
+    "low1": 103.1,
+    "cpu": 2.9,
+    "gpu": 6.01,
+    "gpuSum": 5.43,
+    "vramMB": 5576.9,
+    "mtris": 3.01,
+    "draws": 1806
+   }
+  },
+  "great_hall": {
+   "low@1080": {
+    "fps": 169.9,
+    "low1": 111.1,
+    "cpu": 2.5,
+    "gpu": 5.66,
+    "gpuSum": 5.39,
+    "vramMB": 5073.9,
+    "mtris": 5.4,
+    "draws": 1450
+   },
+   "medium@1080": {
+    "fps": 151.3,
+    "low1": 100,
+    "cpu": 2.8,
+    "gpu": 6.4,
+    "gpuSum": 6.1,
+    "vramMB": 5122.9,
+    "mtris": 5.55,
+    "draws": 1508
+   },
+   "high@1080": {
+    "fps": 139.2,
+    "low1": 94.3,
+    "cpu": 3,
+    "gpu": 6.99,
+    "gpuSum": 6.68,
+    "vramMB": 5395.4,
+    "mtris": 5.71,
+    "draws": 1556
+   },
+   "ultra@1080": {
+    "fps": 114.5,
+    "low1": 86.2,
+    "cpu": 3.6,
+    "gpu": 8.52,
+    "gpuSum": 8.24,
+    "vramMB": 5629.7,
+    "mtris": 6.07,
+    "draws": 1647
+   },
+   "high@1440": {
+    "fps": 103.8,
+    "low1": 87.7,
+    "cpu": 3,
+    "gpu": 9.49,
+    "gpuSum": 9.03,
+    "vramMB": 5585.8,
+    "mtris": 5.69,
+    "draws": 1544
+   }
+  }
+ },
+ "end": {
+  "importMs": 157,
+  "boot": {
+   "phases": {
+    "script": 31,
+    "engine": 1345,
+    "world": 233,
+    "modules": 34050,
+    "pipelines": 4879,
+    "firstFrame": 324
+   },
+   "importMs": 156,
+   "startMs": 985,
+   "compiledEarly": 119,
+   "totalMs": 40861,
+   "pipelines": 158
+  },
+  "modules": [
+   {
+    "id": "rendering",
+    "state": "running",
+    "initMs": 2476,
+    "startMs": 10,
+    "cpuMs": 0,
+    "peakMs": 0.2
+   },
+   {
+    "id": "terrain",
+    "state": "running",
+    "initMs": 3233,
+    "startMs": 196,
+    "cpuMs": 0,
+    "peakMs": 23.8
+   },
+   {
+    "id": "terrain-grounds",
+    "state": "running",
+    "initMs": 3376,
+    "startMs": 0,
+    "cpuMs": 0.056,
+    "peakMs": 0.6
+   },
+   {
+    "id": "castle",
+    "state": "running",
+    "initMs": 7918,
+    "startMs": 3,
+    "cpuMs": 0.017,
+    "peakMs": 13.6
+   },
+   {
+    "id": "water-physics",
+    "state": "running",
+    "initMs": 0,
+    "startMs": 0,
+    "cpuMs": 0,
+    "peakMs": 0.2
+   },
+   {
+    "id": "water",
+    "state": "running",
+    "initMs": 2758,
+    "startMs": 25,
+    "cpuMs": 0.11,
+    "peakMs": 13.5
+   },
+   {
+    "id": "interiors-enchanted",
+    "state": "running",
+    "initMs": 3240,
+    "startMs": 122,
+    "cpuMs": 0.059,
+    "peakMs": 3.8
+   },
+   {
+    "id": "interiors",
+    "state": "running",
+    "initMs": 4057,
+    "startMs": 24,
+    "cpuMs": 0.03,
+    "peakMs": 594.1
+   },
+   {
+    "id": "interiors-halls",
+    "state": "running",
+    "initMs": 3058,
+    "startMs": 2,
+    "cpuMs": 0.057,
+    "peakMs": 15.1
+   },
+   {
+    "id": "characters",
+    "state": "running",
+    "initMs": 640,
+    "startMs": 488,
+    "cpuMs": 1.211,
+    "peakMs": 19.7
+   },
+   {
+    "id": "characters-creatures",
+    "state": "running",
+    "initMs": 1619,
+    "startMs": 47,
+    "cpuMs": 0.297,
+    "peakMs": 7.5
+   },
+   {
+    "id": "water-magic",
+    "state": "running",
+    "initMs": 137,
+    "startMs": 69,
+    "cpuMs": 0.018,
+    "peakMs": 0.7
+   },
+   {
+    "id": "gameplay-audio",
+    "state": "running",
+    "initMs": 1,
+    "startMs": 0,
+    "cpuMs": 0,
+    "peakMs": 0.1
+   },
+   {
+    "id": "gameplay",
+    "state": "running",
+    "initMs": 76,
+    "startMs": 0,
+    "cpuMs": 0.001,
+    "peakMs": 0.9
+   },
+   {
+    "id": "gameplay-cinema",
+    "state": "running",
+    "initMs": 33,
+    "startMs": 0,
+    "cpuMs": 0,
+    "peakMs": 0.1
+   },
+   {
+    "id": "gameplay-letter",
+    "state": "running",
+    "initMs": 0,
+    "startMs": 0,
+    "cpuMs": 0,
+    "peakMs": 0.1
+   }
+  ],
+  "pipes": {
+   "engine": {
+    "n": 117,
+    "sync": 0,
+    "ms": 124431
+   },
+   "rendering": {
+    "n": 55,
+    "sync": 0,
+    "ms": 28978
+   },
+   "terrain": {
+    "n": 25,
+    "sync": 0,
+    "ms": 14222
+   },
+   "terrain-grounds": {
+    "n": 20,
+    "sync": 0,
+    "ms": 32770
+   },
+   "castle": {
+    "n": 25,
+    "sync": 0,
+    "ms": 27877
+   },
+   "water": {
+    "n": 43,
+    "sync": 0,
+    "ms": 37076
+   },
+   "interiors-enchanted": {
+    "n": 18,
+    "sync": 0,
+    "ms": 27789
+   },
+   "interiors": {
+    "n": 39,
+    "sync": 0,
+    "ms": 45532
+   },
+   "interiors-halls": {
+    "n": 32,
+    "sync": 0,
+    "ms": 26311
+   },
+   "characters": {
+    "n": 9,
+    "sync": 0,
+    "ms": 7508
+   },
+   "characters-creatures": {
+    "n": 18,
+    "sync": 0,
+    "ms": 19206
+   },
+   "water-magic": {
+    "n": 2,
+    "sync": 0,
+    "ms": 1104
+   },
+   "gameplay": {
+    "n": 1,
+    "sync": 0,
+    "ms": 26
+   },
+   "gameplay-cinema": {
+    "n": 3,
+    "sync": 0,
+    "ms": 4576
+   }
+  },
+  "vramMB": 5395.4,
+  "vramByOwner": {
+   "engine": 463.3,
+   "rendering": 309.5,
+   "terrain": 612,
+   "terrain-grounds": 482.2,
+   "castle": 875.6,
+   "water": 145.8,
+   "interiors-enchanted": 651.9,
+   "interiors": 957.5,
+   "interiors-halls": 684,
+   "characters": 83.6,
+   "characters-creatures": 113.8,
+   "water-magic": 10.7,
+   "gameplay": 1.7,
+   "gameplay-cinema": 4,
+   "gameplay-letter": 0.1
+  },
+  "rawMB": 5633,
+  "rawByOwner": {
+   "engine": 1301.6,
+   "interiors": 1275.5,
+   "castle": 870.5,
+   "terrain": 584.6,
+   "terrain-grounds": 481.2,
+   "interiors-enchanted": 331.8,
+   "interiors-halls": 263.4,
+   "water": 126.7,
+   "rendering": 119.4,
+   "characters-creatures": 119.4,
+   "characters": 81.9,
+   "water-magic": 71.4,
+   "gameplay-cinema": 4,
+   "gameplay": 1.7
+  },
+  "top": [
+   "interiors/ench.portraits:319.9",
+   "interiors/interiors.texA:192.0",
+   "interiors/interiors.texB:192.0",
+   "engine/halls.art:186.6",
+   "engine/classes2.art:170.6",
+   "engine/halls.texA:170.6",
+   "engine/halls.texB:170.6",
+   "terrain-grounds/grounds.texA:128.0",
+   "terrain-grounds/grounds.texB:128.0",
+   "interiors-enchanted/ench.albedo:128.0",
+   "interiors-enchanted/ench.normal:128.0",
+   "interiors/minor.art:106.6",
+   "terrain/land.matA:74.6",
+   "terrain/land.matB:74.6",
+   "terrain/land.leaves:73.3",
+   "engine/shadowMap:64.0",
+   "terrain-grounds/grounds.atlas:64.0",
+   "castle/castle.surfA:64.0",
+   "castle/castle.surfB:64.0",
+   "water-magic/instances:60.8",
+   "castle/castle.art:58.7",
+   "engine/halls.gry.art:53.3",
+   "engine/rxLocalShadow:48.0",
+   "characters-creatures/creatures.detail:48.0",
+   "terrain/land.impA:45.3",
+   "terrain/land.impB:45.3",
+   "terrain/land.impBare:45.3",
+   "interiors/int.library.vb:45.1",
+   "castle/castle.life.ivyA:42.7",
+   "castle/castle.life.ivyB:42.7",
+   "characters/npcs_tex:42.7",
+   "engine/visible:42.3",
+   "characters/npcs_data:38.5",
+   "rendering/galaxy:32.0",
+   "interiors-halls/halls.great_hall.furn.vb:26.3",
+   "terrain/land.fields:24.0",
+   "terrain/land.heights:24.0",
+   "water/water.dome:24.0",
+   "water/water.baked:21.3",
+   "interiors-enchanted/ench.tapestry:21.3",
+   "interiors/civic.art:21.3",
+   "engine/halls.hallart:21.3",
+   "engine/halls.rav.art:21.3",
+   "engine/halls.huf.art:21.3",
+   "interiors/int.restricted_section.vb:21.2",
+   "castle/castle.stair_tower.vb:20.2",
+   "castle/castle.ravenclaw_tower.vb:19.2",
+   "interiors-halls/halls.great_hall.shell.vb:17.6",
+   "castle/castle.great_hall.vb:16.5",
+   "rendering/fpAcc:16.0",
+   "terrain/land.paths:16.0",
+   "interiors-enchanted/ench.sky:16.0",
+   "characters-creatures/creatures.verts:16.0",
+   "engine/shelterMap:16.0",
+   "castle/castle.detail:16.0",
+   "engine/main.hdr:15.8",
+   "engine/main.hdrCopy:15.8",
+   "engine/main.normal:15.8",
+   "engine/postA:15.8",
+   "engine/postB:15.8"
+  ],
+  "byLabel": {
+   "interiors/ench#portraits": 319.9,
+   "interiors/interiors#texA": 192,
+   "interiors/interiors#texB": 192,
+   "engine/halls#art": 186.6,
+   "engine/classes#art": 170.6,
+   "engine/halls#texA": 170.6,
+   "engine/halls#texB": 170.6,
+   "terrain-grounds/grounds#texA": 128,
+   "terrain-grounds/grounds#texB": 128,
+   "interiors-enchanted/ench#albedo": 128,
+   "interiors-enchanted/ench#normal": 128,
+   "interiors/minor#art": 106.6,
+   "terrain/land#matA": 74.6,
+   "terrain/land#matB": 74.6,
+   "terrain/land#leaves": 73.3,
+   "terrain-grounds/grounds#atlas": 64,
+   "castle/castle#surfA": 64,
+   "castle/castle#surfB": 64,
+   "engine/shadowMap": 64,
+   "water-magic/instances": 60.8,
+   "castle/castle#art": 58.7,
+   "engine/halls#gry#art": 53.3,
+   "characters-creatures/creatures#detail": 48,
+   "engine/rxLocalShadow": 48,
+   "interiors/well#det#vb": 45.8,
+   "terrain/land#impA": 45.3,
+   "terrain/land#impB": 45.3,
+   "terrain/land#impBare": 45.3,
+   "interiors/int#library#vb": 45.1,
+   "castle/castle#life#ivyA": 42.7,
+   "castle/castle#life#ivyB": 42.7,
+   "characters/npcs#tex": 42.7,
+   "engine/visible": 42.3,
+   "characters/npcs#data": 38.5,
+   "terrain-grounds/grounds#misc#,#vb": 38.4,
+   "rendering/galaxy": 32,
+   "engine/taaH#": 31.6,
+   "castle/castle#stair#tower#vb": 26.5,
+   "interiors-halls/halls#great#hall#furn#vb": 26.3,
+   "castle/castle#ravenclaw#tower#vb": 25,
+   "terrain/cliff#castle#vb": 24.3,
+   "terrain/land#heights": 24,
+   "terrain/land#fields": 24,
+   "water/water#dome": 24,
+   "terrain/cliff#headland#vb": 21.4,
+   "castle/castle#great#hall#vb": 21.4,
+   "water/water#baked": 21.3,
+   "interiors-enchanted/ench#tapestry": 21.3,
+   "interiors/civic#art": 21.3,
+   "engine/halls#hallart": 21.3,
+   "engine/halls#rav#art": 21.3,
+   "engine/halls#huf#art": 21.3,
+   "interiors/int#restricted#section#vb": 21.2,
+   "castle/castle#east#range#vb": 19.7,
+   "castle/castle#keep#vb": 19.2,
+   "interiors/int#mover#vb": 18.3,
+   "terrain-grounds/grounds#stand#vb": 18,
+   "interiors-halls/halls#great#hall#shell#vb": 17.6,
+   "castle/castle#astronomy#tower#vb": 17.2,
+   "rendering/fpAcc": 16,
+   "terrain/land#paths": 16,
+   "castle/castle#detail": 16,
+   "castle/castle#library#wing#vb": 16,
+   "interiors-enchanted/ench#sky": 16,
+   "characters-creatures/creatures#verts": 16,
+   "engine/shelterMap": 16,
+   "engine/main#hdr": 15.8,
+   "engine/main#hdrCopy": 15.8,
+   "engine/main#normal": 15.8,
+   "engine/postA": 15.8
+  },
+  "heapMB": 2491,
+  "instances": 458132,
+  "batches": 3020,
+  "pipelines": 407,
+  "custom": {
+   "extraParticles_rendering": 0,
+   "renderCpuMs": 0.09,
+   "trees": 162362,
+   "extraParticles_terrain": 505,
+   "extraParticles_grounds": 2653,
+   "groundsBuildings": 226,
+   "extraParticles_castle": 3076,
+   "castle_reliefBlocks": 3856,
+   "buildings": 53,
+   "spires": 265,
+   "castle_spires": 265,
+   "castle_pinnacles": 757,
+   "castle_chimneys": 201,
+   "castle_turrets": 206,
+   "castle_windows": 1628,
+   "castle_extraLights": 1078,
+   "castle_statues": 70,
+   "castle_gargoyles": 85,
+   "physicsBodies": 99,
+   "physicsAwake": 0,
+   "extraParticles_water": 0,
+   "boats": 12,
+   "armour": 67,
+   "extraParticles_enchanted": 0,
+   "portraits": 655,
+   "extraParticles_interiors": 151,
+   "interiors_cells": "0/80",
+   "interiors_lights": 0,
+   "extraParticles_halls": 2293,
+   "hallsRooms": 2,
+   "npcs": 1040,
+   "extraParticles_creatures": 0,
+   "animals": 1185,
+   "extraParticles_magic": 13,
+   "magicEffects": 0,
+   "cinematic": "-",
+   "extraParticles_letter": 0,
+   "npcsNear": 360,
+   "npcsWalking": 73
+  }
+ },
+ "errors": [],
+ "gpuAfter": {
+  "util": 5,
+  "usedMB": 2888,
+  "totalMB": 16303
+ },
+ "consoleErrors": []
+}

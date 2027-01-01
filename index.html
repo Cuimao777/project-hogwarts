@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hogwarts</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07080b; color: #d8ccb0; font-family: Georgia, 'Times New Roman', serif; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #ui { position: fixed; inset: 0; pointer-events: none; }
+  #ui > * { pointer-events: auto; }
+  #ui > .passthrough { pointer-events: none; }
+  #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+          background: radial-gradient(ellipse at center, #15120d 0%, #07080b 70%); transition: opacity 1.2s; letter-spacing: .08em; z-index: 10; }
+  #boot h1 { font-weight: normal; font-size: 28px; letter-spacing: .4em; margin: 0; color: #c9a961; }
+  #boot p { margin: 0; font-style: italic; opacity: .6; font-size: 14px; max-width: 640px; text-align: center; white-space: pre-wrap; }
+  #boot.done { opacity: 0; pointer-events: none; }
+  #boot.rich { gap: 0; background: radial-gradient(ellipse 70% 55% at 50% 48%, #1d1a22 0%, #0e0f16 55%, #06070a 100%); font-family: Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif; }
+  #boot.rich h1 { font-size: clamp(26px, 3.4vw, 44px); letter-spacing: .42em; margin: 18px 0 10px .42em; color: #d6b872; text-shadow: 0 0 28px rgba(214, 170, 90, .35); }
+  #boot.rich p { font-style: normal; opacity: 1; margin-top: 34px; min-height: 52px; display: flex; flex-direction: column; gap: 8px; }
+  #boot.rich p .zh { font-size: 17px; letter-spacing: .3em; margin-right: -.3em; color: #e6dcc4; }
+  #boot.rich p .en { font-size: 13px; font-style: italic; opacity: .55; }
+  #boot.failed p { color: #f0b0a0; }
+  .ld-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ld-sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #f3e6c4; box-shadow: 0 0 6px 1px rgba(255, 220, 160, .5); animation: ldTw 6s ease-in-out infinite; }
+  @keyframes ldTw { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
+  .ld-crest { width: min(520px, 70vw); opacity: .9; }
+  .ld-crest svg { display: block; width: 100%; fill: rgba(201, 169, 97, .07); stroke: rgba(214, 184, 114, .55); stroke-width: 1.2; stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: ldDraw 5s ease-out forwards; }
+  @keyframes ldDraw { to { stroke-dashoffset: 0; } }
+  .ld-sub { font-size: 14px; letter-spacing: .6em; margin-right: -.6em; opacity: .55; }
+  .ld-bar { position: relative; width: min(460px, 72vw); height: 2px; margin-top: 22px; background: rgba(201, 169, 97, .16); }
+  .ld-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #7a5c2a, #e8c983); transition: transform .35s ease-out; box-shadow: 0 0 10px rgba(232, 190, 110, .6); }
+  .ld-glow { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 40%, rgba(255, 245, 220, .8) 50%, transparent 60%); background-size: 200% 100%; animation: ldSheen 2.2s linear infinite; }
+  @keyframes ldSheen { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  .ld-meta { width: min(460px, 72vw); display: flex; justify-content: space-between; margin-top: 12px; font: 12px/1 Georgia, serif; font-variant-numeric: tabular-nums; opacity: .55; letter-spacing: .1em; }
+  .ld-meta span { min-width: 48px; } .ld-meta span:nth-child(2) { text-align: center; } .ld-meta span:last-child { text-align: right; }
+  .ld-steps { width: min(460px, 72vw); display: flex; gap: 3px; margin-top: 14px; height: 3px; }
+  .ld-steps i { flex: 1 1 0; background: rgba(201, 169, 97, .12); transition: background .4s; }
+  .ld-steps i.on { background: rgba(232, 201, 131, .5); animation: ldTw 1.6s ease-in-out infinite; }
+  .ld-steps i.ok { background: rgba(201, 169, 97, .75); animation: none; }
+  #errors { position: fixed; left: 12px; bottom: 12px; max-width: 60vw; max-height: 40vh; overflow: auto; font: 12px/1.4 Consolas, monospace;
+            background: rgba(40, 8, 8, .85); color: #f0c0b0; padding: 8px 10px; white-space: pre-wrap; display: none; z-index: 20; }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="ui"></div>
+<div id="boot"><h1>HOGWARTS</h1><p id="bootmsg">Kindling the candles…</p></div>
+<div id="errors"></div>
+<script>
+  window.addEventListener('error', function (e) {
+    if (!window.hogwarts) { window.__hogwartsFatal = e.message || 'Failed to load scripts'; document.getElementById('bootmsg').textContent = window.__hogwartsFatal; }
+  });
+</script>
+<script type="module" src="./src/modules/gameplay-touch/preboot.js"></script>
+<script type="module" src="./src/intro/intro.js"></script>
+<script type="module" src="./src/main.js" onerror="window.__hogwartsFatal='Failed to load src/main.js';document.getElementById('bootmsg').textContent=window.__hogwartsFatal"></script>
+</body>
+</html>

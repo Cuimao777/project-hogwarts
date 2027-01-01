@@ -1,0 +1,13 @@
+/tmp/
+/captures/
+/assets/audio/
+/deliverables/audio/
+/deliverables/**/*.mp4
+/deliverables/trailer/post.txt
+/deliverables/trailer/script.md
+/docs/AUDIO_PHASE.md
+/src/modules/_wip*/
+node_modules/
+*.log
+*.pem
+.env*

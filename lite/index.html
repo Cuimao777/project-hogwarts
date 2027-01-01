@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="tools/build-lite.mjs {{BUILD}}">
+<title>霍格沃茨 Hogwarts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 10 3-4 2 10h3l3 12H2l3-12h3l2-10 3 4z' fill='%23c9a961'/%3E%3C/svg%3E">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="ui"></div>
+<div id="boot"><h1>HOGWARTS</h1><p id="bootmsg">点燃烛火 · Kindling the candles…</p></div>
+<div id="errors"></div>
+<div id="fatal"></div>
+<noscript><p style="position:fixed;inset:40% 0;text-align:center">请启用 JavaScript。Please enable JavaScript.</p></noscript>
+<script id="lite-runtime">
+{{RUNTIME}}
+</script>
+<script>
+{{CONFIG}}
+</script>
+{{BLOBS}}
+<script>
+{{BOOT}}
+</script>
+</body>
+</html>
