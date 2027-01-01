@@ -17,10 +17,4 @@
     }
     return real(input, init);
   };
-  // Prefill the name on the letter with the signed-in player's name.
-  real('/auth/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.user) return;
-    window.__hogwartsUser = d.user;
-    try { if (!localStorage.getItem('hogwarts.letter.name')) localStorage.setItem('hogwarts.letter.name', Array.from(d.user.name || d.user.username).slice(0, 28).join('')); } catch (e) {}
-  }).catch(function () {});
 })();

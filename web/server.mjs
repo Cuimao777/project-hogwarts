@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Production server for the hosted site: X sign-in plus the static build in web/out.
+// Static server for the hosted site in web/out.
 //   node web/build.mjs && PORT=8080 node web/server.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +7,6 @@ import http from 'node:http';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { createAuth, readConfig, isGated } from './auth.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MIME = {
@@ -18,8 +17,7 @@ const MIME = {
 const PAGES = { '/': 'index.html', '/play': 'play.html', '/lite': 'lite.html' };
 const SECURITY = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-frame-options': 'SAMEORIGIN' };
 
-export function createSite({ root = path.join(HERE, 'out'), env = process.env, fetch, log } = {}) {
-  const cfg = readConfig(env), auth = createAuth(cfg, { fetch, log });
+export function createSite({ root = path.join(HERE, 'out') } = {}) {
   // Every servable file is indexed up front; request paths are only ever looked up in this map.
   const files = new Map();
   (function index(dir, rel) {
@@ -34,42 +32,21 @@ export function createSite({ root = path.join(HERE, 'out'), env = process.env, f
     }
   })(root, '');
 
-  const originOf = (req) => {
-    if (cfg.publicUrl) return cfg.publicUrl;
-    const first = (h) => String(req.headers[h] || '').split(',')[0].trim();
-    const host = first('x-forwarded-host') || first('host') || 'localhost';
-    const proto = first('x-forwarded-proto') || (/^(localhost|127\.|\[::1\])/.test(host) ? 'http' : 'https');
-    return `${proto === 'http' ? 'http' : 'https'}://${/^[\w.:[\]-]+$/.test(host) ? host : 'localhost'}`;
-  };
   const send = (res, code, body, h = {}) => { res.writeHead(code, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', ...SECURITY, ...h }); res.end(body); };
-  const relay = async (res, r) => {
-    const h = { ...SECURITY };
-    r.headers.forEach((v, k) => { if (k !== 'set-cookie') h[k] = v; });
-    const c = r.headers.getSetCookie(); if (c.length) h['set-cookie'] = c;
-    res.writeHead(r.status, h); res.end(Buffer.from(await r.arrayBuffer()));
-  };
 
   async function handle(req, res) {
     if (!req.url.startsWith('/')) return send(res, 400, 'bad request');
-    const url = new URL(originOf(req) + req.url.replace(/^\/+/, '/'));
+    const url = new URL('http://localhost' + req.url.replace(/^\/+/, '/'));
     let p; try { p = decodeURIComponent(url.pathname); } catch { return send(res, 400, 'bad request'); }
-    const headers = {};
-    for (const k of ['cookie', 'origin']) if (req.headers[k]) headers[k] = req.headers[k];
-    const method = ['GET', 'HEAD', 'POST'].includes(req.method) ? req.method : 'PUT';
-    const wreq = new Request(url, { method, headers });
-
+    const method = req.method;
     if (p === '/healthz') return send(res, 200, 'ok');
-    const a = await auth.handle(wreq);
-    if (a) return relay(res, a);
     if (method !== 'GET' && method !== 'HEAD') return send(res, 405, 'method not allowed', { allow: 'GET, HEAD' });
 
     const rel = PAGES[p] || p.slice(1), f = files.get(rel);
     if (!f) return send(res, 404, 'not found');
-    const gated = isGated('/' + rel);
-    if (gated) { const g = await auth.guard(wreq); if (g) return relay(res, g); }
 
     const h = { ...SECURITY, 'content-type': f.type, etag: f.etag, 'accept-ranges': 'bytes', vary: 'accept-encoding',
-      'cache-control': `${gated ? 'private' : 'public'}, ${/\.(mp4|m4a|jpg|bin)$/.test(rel) ? 'max-age=86400' : 'no-cache'}` };
+      'cache-control': `public, ${/\.(mp4|m4a|jpg|bin)$/.test(rel) ? 'max-age=86400' : 'no-cache'}` };
     if (req.headers['if-none-match'] === f.etag) { res.writeHead(304, h); return res.end(); }
 
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
@@ -93,14 +70,13 @@ export function createSite({ root = path.join(HERE, 'out'), env = process.env, f
   const pipe = (s, res) => { s.on('error', () => res.destroy()); res.on('close', () => s.destroy()); s.pipe(res); };
 
   const server = http.createServer((req, res) => handle(req, res).catch((e) => { console.error(e); if (res.headersSent) res.destroy(); else send(res, 500, 'server error'); }));
-  return { server, auth };
+  return { server };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { server, auth } = createSite();
+  const { server } = createSite();
   const port = +process.env.PORT || 8080;
   server.listen(port, process.env.HOST || '0.0.0.0', () => {
     console.log(`PROJECT HOGWARTS on port ${port}`);
-    if (!auth.configured) console.warn('X sign-in is not configured: set X_CLIENT_ID and X_CLIENT_SECRET.');
   });
 }
